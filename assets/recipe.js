@@ -72,7 +72,8 @@
       `<span class="pill">${bi(`Film in ~${r.filmMin} min`, `拍约 ${r.filmMin} 分钟`)}</span>`,
       `<span class="pill">${own}</span>`,
       `<span class="pill">${lvl}</span>`
-    ].join('') + `<div class="r-formats">${bi('Works for: ', '适合：')}${r.formats.map(f => bi(formats[f].en, formats[f].zh)).join('<span class="sep">·</span>')}</div>`;
+    ].join('') + R.cuisineHTML(r).replace('class="cuisine"', 'class="pill yellow"') +
+      `<div class="r-formats">${bi('Works for: ', '适合业态：')}${r.formats.map(f => `<a href="library.html?format=${f}">${bi(formats[f].en, formats[f].zh)}</a>`).join('<span class="sep">·</span>')}</div>`;
     const s = r.stats;
     $('#rStats').innerHTML = `
       <div class="r-stat"><b>${s.videos}</b><span>${bi('videos made with it', '条视频用过这套脚本')}</span></div>

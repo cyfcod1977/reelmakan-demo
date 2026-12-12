@@ -13,11 +13,19 @@
       `<button type="button" class="chip ${goal === k ? 'on' : ''}" data-goal="${k}" role="tab" aria-selected="${goal === k}">${bi(g.en, g.zh)}</button>`).join('');
     $('#formatChips').innerHTML = [['all', { en: 'All formats', zh: '所有业态' }], ...Object.entries(formats)].map(([k, f]) =>
       `<button type="button" class="chip chip-sm ${format === k ? 'on' : ''}" data-format="${k}">${bi(f.en, f.zh)}</button>`).join('');
+    // keep the selected chip visible inside the horizontally scrolling rows (phones)
+    requestAnimationFrame(() => document.querySelectorAll('.chips-scroll').forEach(row => {
+      const on = row.querySelector('.chip.on');
+      if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - 24);
+    }));
   }
 
   function render() {
     const list = R.list().filter(r => (goal === 'all' || r.goal === goal) && (format === 'all' || r.formats.includes(format)));
     const fName = format === 'all' ? null : formats[format];
+    $('#fmtNote').innerHTML = fName
+      ? `<b>${bi(fName.en, fName.zh)}</b> · SSIC ${fName.ssic} · ${bi(fName.note.en, fName.note.zh)}`
+      : bi('Categories follow SSIC 2025, Singapore\'s standard industry classification.', '业态按新加坡标准行业分类 SSIC 2025。');
     $('#libCount').innerHTML = bi(
       `${list.length} recipe${list.length === 1 ? '' : 's'}${fName ? ' for ' + fName.en : ''}`,
       `${fName ? fName.zh + '适用 ' : ''}${list.length} 套`);

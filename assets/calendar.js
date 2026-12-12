@@ -33,7 +33,7 @@
     ['2027-03-24', '2027-03-22', 'new-launch', 'Before the Good Friday long weekend (26 Mar): launch something new.', '耶稣受难日长周末（3 月 26 日）前推新品。'],
     ['2027-03-30', '2027-03-29', 'sellout', 'Payday week: limited portions create urgency.', '发薪日这周：限量制造紧迫感。']
   ];
-  const SKIPPED = { '2027-03': { date: '2027-03-10', recipe: 'raya', en: "Hari Raya Puasa (10 Mar) — skipped: the Raya recipe is for halal and Malay stalls. Halal customers get it planned in automatically.", zh: '开斋节（3 月 10 日）—— 已跳过：开斋节脚本适合清真和马来餐摊位，清真客户会自动排进去。' } };
+  const SKIPPED = { '2027-03': { date: '2027-03-10', recipe: 'raya', en: "Hari Raya Puasa (10 Mar) — skipped: the Raya recipe is for Malay / halal food businesses, and they get it planned in automatically.", zh: '开斋节（3 月 10 日）—— 已跳过：开斋节脚本适合马来 / 清真餐饮，这类客户会自动排进去。' } };
 
   const MONTHS = [['2027-01', 'Jan 2027', '2027 年 1 月'], ['2027-02', 'Feb 2027', '2027 年 2 月'], ['2027-03', 'Mar 2027', '2027 年 3 月']];
   const WD_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];

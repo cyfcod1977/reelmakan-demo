@@ -136,7 +136,7 @@
     const p = PLANS[d.plan];
     const r = recipe();
     document.body.classList.toggle('plan-script', !!p.scriptOnly);
-    $('#step4Label').innerHTML = p.scriptOnly ? bi('CapCut tips', '剪辑提示') : bi('Upload clips', '上传素材');
+    $('#step4Label').innerHTML = p.scriptOnly ? bi('Editing tips', '剪辑提示') : bi('Upload clips', '上传素材');
     $('#xhsHint').innerHTML = p.xhsFree >= p.videos ? bi('included', '已含') : p.xhsFree ? bi(`${p.xhsFree} included, then +S$15`, `含 ${p.xhsFree} 条，其余 +S$15`) : '+S$15 / ' + bi('video', '条');
     $('#rushHint').innerHTML = p.rushFree ? bi('included in Pro', '专业版已含') : '+30%';
     $('#summary').innerHTML = `
@@ -149,7 +149,7 @@
       ${qt.lines.map(l => `<div class="sum-row"><span>${l.label}</span><span>${RM.money(l.amt)}</span></div>`).join('')}
       <div class="sum-total"><span>${qt.monthly ? bi('Per month', '每月') : bi('Total', '合计')}</span><b>${RM.money(qt.total)}</b></div>
       <div class="note">${p.scriptOnly
-        ? bi('You get the script, hook options, caption and CapCut editing tips. Upgrade to an edited video later — the S$12 counts towards your trial.', '你会拿到脚本、开头备选、文案和 CapCut 剪辑提示。之后想让我们剪，S$12 可抵扣试单。')
+        ? bi('You get the script, hook options, caption and editing tips. Upgrade to an edited video later — the S$12 counts towards your trial.', '你会拿到脚本、开头备选、文案和剪辑提示。之后想让我们剪，S$12 可抵扣试单。')
         : bi('You pay only after we confirm your order. Script + footage check are free.', '确认订单后才付款。拍摄脚本和素材检查免费。')}</div>
       <p class="small muted" style="margin:10px 0 0">${bi('Demo prices.', '示例价格。')}</p>`;
     $('#mTotal').innerHTML = `<b>${RM.money(qt.total)}</b><small>${qt.monthly ? bi('/mo', '/月') + ' · ' : ''}${bi('details', '明细')} ▴</small>`;
@@ -177,7 +177,7 @@
     const r = recipe();
     $('#scriptOnlyBox').innerHTML = `
       <h3 style="margin-top:0">${bi('No upload needed', '不用上传素材')}</h3>
-      <p class="muted small">${bi('With Script only you film and edit yourself. Here is everything you need for CapCut. We also send it to your WhatsApp.', '只要脚本的话，你自己拍、自己剪。下面是用 CapCut 剪需要的全部内容，也会发到你的 WhatsApp。')}</p>
+      <p class="muted small">${bi('With Script only you film and edit yourself. Here is everything you need to edit it. We also send it to your WhatsApp.', '只要脚本的话，你自己拍、自己剪。下面是剪辑需要的全部内容，也会发到你的 WhatsApp。')}</p>
       ${R.extrasHTML(r, shopOf(data()), { tips: true })}
       <div class="note">${bi('Stuck while editing? Send us your clips and we finish it — your S$12 counts towards the S$39 trial.', '剪不下去？把素材发给我们来剪，已付的 S$12 可以抵扣 S$39 试单。')}</div>`;
   }
@@ -285,12 +285,12 @@
     const p = PLANS[d.plan];
     const no = 'RM-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
     const orders = JSON.parse(localStorage.getItem('reelmakan-orders') || '[]');
-    orders.unshift({ no, name: d.name, plan: d.plan, type: d.recipe, length: d.length, total: qt.total, clips: clipResults.length, at: Date.now() });
+    orders.unshift({ no, name: d.name, plan: d.plan, type: d.recipe, format: d.format, cuisine: d.cuisine, length: d.length, total: qt.total, clips: clipResults.length, at: Date.now() });
     localStorage.setItem('reelmakan-orders', JSON.stringify(orders.slice(0, 20)));
     $('#doneBox').innerHTML = p.scriptOnly ? `
       <div class="big">✓</div>
       <h2>${bi('Your script is on its way!', '脚本已发出！')}</h2>
-      <p class="lead" style="margin:0 auto">${bi(`Order <b>${no}</b>. We'll WhatsApp you the script, hook options and CapCut tips after payment. Want us to edit it later? Your S$12 counts towards the trial.`, `订单号 <b>${no}</b>。付款后我们会通过 WhatsApp 把脚本、开头备选和 CapCut 剪辑提示发给你。之后想让我们剪，S$12 可抵扣试单。`)}</p>
+      <p class="lead" style="margin:0 auto">${bi(`Order <b>${no}</b>. We'll WhatsApp you the script, hook options and editing tips after payment. Want us to edit it later? Your S$12 counts towards the trial.`, `订单号 <b>${no}</b>。付款后我们会通过 WhatsApp 把脚本、开头备选和剪辑提示发给你。之后想让我们剪，S$12 可抵扣试单。`)}</p>
       <div style="display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap">
         <a class="btn btn-primary" href="recipe.html?id=${encodeURIComponent(d.recipe)}">${bi('Open my script', '打开我的脚本')}</a>
         <a class="btn btn-ghost" href="library.html">${bi('Browse more recipes', '再看看其他脚本')}</a>

@@ -85,7 +85,7 @@
 
   /* ---------- recipe performance (data loop) ---------- */
   const FMTS = R.data.formats;
-  let fmt = 'hawker';
+  let fmt = 'stall';
   // deterministic per-format variation of the global sample stats, so each tab looks plausible
   const jitter = (s, k) => { let h = 0; for (const c of s + k) h = (h * 31 + c.charCodeAt(0)) >>> 0; return (h % 1000) / 1000; };
   const statFor = (r, f) => {
@@ -98,7 +98,7 @@
   const hookZh = h => R.fill(h.zh, SAMPLE, 'zh').replace(/&amp;/g, '&');
 
   function renderRecipes() {
-    $('#fmtTabs').innerHTML = Object.entries(FMTS).map(([k, f]) => `<button type="button" class="chip chip-sm ${k === fmt ? 'on' : ''}" data-fmt="${k}">${f.zh}</button>`).join('');
+    $('#fmtTabs').innerHTML = Object.entries(FMTS).map(([k, f]) => `<button type="button" class="chip chip-sm ${k === fmt ? 'on' : ''}" data-fmt="${k}" title="SSIC ${f.ssic}">${f.zh}</button>`).join('');
     const rows = R.list().filter(r => r.formats.includes(fmt)).map(r => ({ r, s: statFor(r, fmt) })).sort((a, b) => b.s.completion - a.s.completion);
     $('#recipeTable').innerHTML = `<thead><tr><th>#</th><th>脚本</th><th>条数</th><th>完播率</th><th>平均播放</th><th>默认开头</th></tr></thead><tbody>` +
       rows.map(({ r, s }, i) => `<tr${i < 3 ? ' class="top"' : ''}><td>${i + 1}</td><td><a href="recipe.html?id=${r.id}" target="_blank">${esc(r.title.zh)}</a></td><td>${s.videos}</td>
@@ -125,11 +125,12 @@
   }
 
   const GAPS = [
-    { t: '斋月夜市（Ramadan bazaar）摊位脚本', n: 5, f: '清真 / 马来餐' },
-    { t: '马来文字幕版本', n: 4, f: '清真 / 马来餐' },
-    { t: '外卖包装开箱：送到还是热的', n: 3, f: '外卖为主' },
-    { t: '泰米尔文字幕版本', n: 2, f: '餐厅' },
-    { t: '素食 / 斋菜节日（农历初一、十五）', n: 2, f: '小贩摊' }
+    { t: '斋月夜市（Ramadan bazaar）摊位脚本', n: 5, f: '熟食摊位 · 马来 / 清真' },
+    { t: '马来文字幕版本', n: 4, f: '熟食摊位、餐馆 · 马来 / 清真' },
+    { t: '外卖包装开箱：送到还是热的', n: 3, f: '外带 / 外卖小铺' },
+    { t: '泰米尔文字幕版本', n: 2, f: '餐馆 · 印度餐饮' },
+    { t: '素食 / 斋菜节日（农历初一、十五）', n: 2, f: '熟食摊位 · 华人餐饮' },
+    { t: '公司年会、家庭聚会到会菜单', n: 2, f: '餐饮承办 / 到会' }
   ];
   function renderGaps() {
     $('#gaps').innerHTML = GAPS.map((g, i) => `<div class="gap"><div><b>${g.t}</b><div class="muted small">${g.n} 家客户提过 · ${g.f}</div></div>

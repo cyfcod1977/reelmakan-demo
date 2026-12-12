@@ -10,21 +10,29 @@ window.RM_RECIPES = {
     proof: { en: 'Credibility', zh: '背书', desc: { en: 'Heritage, press, real customers', zh: '老店、媒体、真实客人' } },
     channel: { en: 'Sales channels', zh: '渠道', desc: { en: 'Delivery apps and new launches', zh: '外卖平台和新品' } }
   },
+  /* F&B formats = Singapore Standard Industrial Classification, SSIC 2025 (in force since 9 May 2026;
+     these 8 F&B codes are unchanged from SSIC 2020). Same groups MTI/METI uses for retail food establishments. */
   formats: {
-    hawker: { en: 'Hawker stall', zh: '小贩摊' },
-    zichar: { en: 'Zi char', zh: '煮炒' },
-    kopitiam: { en: 'Kopitiam', zh: '咖啡店' },
-    cafe: { en: 'Café / bistro', zh: '咖啡馆 / 西式小馆' },
-    bakery: { en: 'Bakery / dessert', zh: '面包甜品' },
-    halal: { en: 'Halal / Malay', zh: '清真 / 马来餐' },
-    restaurant: { en: 'Restaurant', zh: '餐厅' },
-    cloud: { en: 'Delivery-first', zh: '外卖为主' }
+    stall: { en: 'Cooked-food stall', zh: '熟食摊位', ssic: '56140', note: { en: 'Stalls in hawker centres, coffee shops and food courts', zh: '小贩中心、咖啡店、食阁里的摊位' } },
+    coffeeshop: { en: 'Coffee shop / food court', zh: '咖啡店 / 食阁', ssic: '56122', note: { en: 'Operators of coffee shops, food courts and canteens', zh: '咖啡店、食阁、食堂的经营者' } },
+    restaurant: { en: 'Restaurant', zh: '餐馆', ssic: '56111', note: { en: 'Including zi char and seafood restaurants', zh: '含煮炒、海鲜餐馆' } },
+    cafe: { en: 'Café', zh: '咖啡馆', ssic: '56112', note: { en: 'Including dessert cafés', zh: '含甜品馆' } },
+    fastfood: { en: 'Fast-food outlet', zh: '快餐店', ssic: '56121', note: { en: 'Quick-service outlets', zh: '快餐、简餐门店' } },
+    kiosk: { en: 'Takeaway & delivery kiosk', zh: '外带 / 外卖小铺', ssic: '56123', note: { en: 'Drinks kiosks and delivery-first kitchens', zh: '饮料店、以外卖为主的厨房' } },
+    pub: { en: 'Pub / bar', zh: '酒吧', ssic: '56130', note: { en: 'Pubs and bars', zh: '酒吧、酒馆' } },
+    caterer: { en: 'Caterer', zh: '餐饮承办 / 到会', ssic: '56200', note: { en: 'Event and home-party catering', zh: '活动、家庭聚会到会' } }
+  },
+  /* cuisine is not a format; only used to target festival recipes and skip unrelated festivals */
+  cuisines: {
+    chinese: { en: 'Chinese', zh: '华人餐饮' },
+    malay: { en: 'Malay / halal', zh: '马来 / 清真' },
+    indian: { en: 'Indian', zh: '印度餐饮' }
   },
   list: [
     {
       id: 'signature',
       goal: 'daily',
-      formats: ['hawker', 'zichar', 'kopitiam', 'cafe', 'bakery', 'halal', 'restaurant', 'cloud'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'fastfood', 'kiosk'],
       title: { en: 'Signature dish close-up', zh: '招牌菜特写' },
       pitch: { en: 'The easiest weekly post: one dish, one price, where to find you.', zh: '最容易坚持的每周一条：一道菜、一个价格、去哪里找你。' },
       owner: 'optional',
@@ -55,7 +63,7 @@ window.RM_RECIPES = {
       hashtags: ['#sgfood', '#hawkerfood', '#singaporefood', '#sgeats', '#新加坡美食'],
       editTips: [
         { en: 'Cut the hook to under 3 seconds — start on the steam, not on a still plate.', zh: '开头控制在 3 秒内，从冒热气那一下开始，不要从静止的盘子开始。' },
-        { en: 'Put the price in big text on the dish shot; CapCut "Text → Bold" style, yellow box.', zh: '价格放在菜品镜头上用大字；CapCut 用「文字 → 粗体」配黄色底框。' },
+        { en: 'Put the price in big text on the dish shot in bold text with a yellow box.', zh: '价格放在菜品镜头上用大字；用粗体文字配黄色底框。' },
         { en: 'Use a trending sound at low volume under your own audio.', zh: '用热门音乐，音量调低，垫在原声下面。' }
       ],
       pitfalls: [
@@ -68,7 +76,7 @@ window.RM_RECIPES = {
     {
       id: 'owner-years',
       goal: 'daily',
-      formats: ['hawker', 'zichar', 'kopitiam', 'halal', 'restaurant', 'bakery'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'caterer'],
       title: { en: 'Owner on camera: "I\'ve made this for X years"', zh: '老板出镜：我做了 X 年' },
       pitch: { en: 'People share people. The owner says three short lines we write.', zh: '大家爱转发真人。老板只要说三句我们写好的短台词。' },
       owner: 'required',
@@ -111,7 +119,8 @@ window.RM_RECIPES = {
     {
       id: 'cny-booking',
       goal: 'festive',
-      formats: ['zichar', 'restaurant', 'halal', 'bakery', 'cloud'],
+      formats: ['restaurant', 'caterer', 'stall', 'cafe'],
+      cuisines: ['chinese'],
       title: { en: 'CNY reunion dinner bookings', zh: '农历新年团圆饭预订' },
       pitch: { en: 'Reunion-dinner tables fill up in January. Post before 15 Jan.', zh: '团圆饭 1 月就订满了，1 月 15 日前发出去。' },
       owner: 'optional',
@@ -155,7 +164,7 @@ window.RM_RECIPES = {
     {
       id: 'sellout',
       goal: 'daily',
-      formats: ['hawker', 'kopitiam', 'bakery', 'cafe', 'halal'],
+      formats: ['stall', 'coffeeshop', 'cafe', 'kiosk'],
       title: { en: 'Limited daily: sold out, we close', zh: '今日限量 / 卖完就收' },
       pitch: { en: 'Scarcity works: tell people you only make so much, and when it runs out.', zh: '限量最能催人：告诉大家一天只做多少、几点卖完。' },
       owner: 'optional',
@@ -187,7 +196,7 @@ window.RM_RECIPES = {
       caption: { en: "We only make so much {dish} each day — once it's sold out, we close. Come early! 📍 {addr}", zh: '{dish}每天只做这么多，卖完就收档，早点来！📍{addr}' },
       hashtags: ['#sgfood', '#hawkerfood', '#sgeats', '#soldout', '#新加坡美食'],
       editTips: [
-        { en: 'Add a small clock or timer sticker on the hook in CapCut (Stickers, search "timer").', zh: '在 CapCut 里给开头加个时钟或计时贴纸（贴纸里搜 "timer"）。' },
+        { en: 'Add a small clock or timer sticker on the hook (stickers, search "timer").', zh: '剪辑时给开头加个时钟或计时贴纸（贴纸里搜 "timer"）。' },
         { en: 'End on the sold-out sign and hold it 1 second longer than feels natural.', zh: '结尾停在「卖完了」的牌子上，比你觉得的多停 1 秒。' }
       ],
       pitfalls: [
@@ -200,7 +209,7 @@ window.RM_RECIPES = {
     {
       id: 'wok-process',
       goal: 'daily',
-      formats: ['zichar', 'hawker', 'restaurant', 'halal', 'cloud'],
+      formats: ['stall', 'restaurant', 'coffeeshop'],
       title: { en: 'Wok hei process (ASMR)', zh: '锅气制作过程' },
       pitch: { en: 'No talking needed: fire, sizzle and the toss. The sound does the selling.', zh: '不用说话：火、滋滋声、颠锅，靠声音卖菜。' },
       owner: 'none',
@@ -233,7 +242,7 @@ window.RM_RECIPES = {
       hashtags: ['#sgfood', '#wokhei', '#zichar', '#asmrfood', '#锅气'],
       editTips: [
         { en: 'Keep the original sound at 100% and music very low (or none) — the sizzle is the star.', zh: '原声保持 100%，音乐很小声或干脆不放，主角是滋滋声。' },
-        { en: 'In CapCut, cut on each toss so every shot starts on movement.', zh: '在 CapCut 里每次颠锅就切一刀，让每个镜头都从动作开始。' },
+        { en: 'When editing, cut on each toss so every shot starts on movement.', zh: '剪辑时每次颠锅就切一刀，让每个镜头都从动作开始。' },
         { en: 'One line of text is enough; this video works without words.', zh: '只放一行字就好，这条视频不靠字。' }
       ],
       pitfalls: [
@@ -246,7 +255,7 @@ window.RM_RECIPES = {
     {
       id: 'menu-tour',
       goal: 'daily',
-      formats: ['hawker', 'zichar', 'kopitiam', 'cafe', 'halal', 'restaurant', 'cloud'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'fastfood', 'kiosk', 'pub', 'caterer'],
       title: { en: 'One-minute menu tour', zh: '一分钟看完菜单' },
       pitch: { en: 'Three dishes, three prices. Helps first-timers decide before they come.', zh: '三道菜三个价钱，让第一次来的客人先想好吃什么。' },
       owner: 'optional',
@@ -279,7 +288,7 @@ window.RM_RECIPES = {
       hashtags: ['#sgfood', '#sgeats', '#whattoeat', '#hawkerfood', '#新加坡美食'],
       editTips: [
         { en: 'Give each dish the same length (about 5 seconds) so it has a rhythm.', zh: '每道菜时长一样（约 5 秒），看起来有节奏。' },
-        { en: 'Use one CapCut text template for every price so they line up in the same spot.', zh: '每个价格都用同一个 CapCut 文字模板，位置对齐。' }
+        { en: 'Use one text style for every price so they line up in the same spot.', zh: '每个价格都用同一个文字样式，位置对齐。' }
       ],
       pitfalls: [
         { en: 'Double-check every price on screen — viewers screenshot them.', zh: '画面上的价格每个都要核对，客人会截图。' },
@@ -291,7 +300,8 @@ window.RM_RECIPES = {
     {
       id: 'raya',
       goal: 'festive',
-      formats: ['halal', 'restaurant', 'bakery', 'cloud'],
+      formats: ['stall', 'restaurant', 'caterer', 'kiosk', 'cafe'],
+      cuisines: ['malay'],
       title: { en: 'Hari Raya: buka puasa & takeaway orders', zh: '开斋节：开斋套餐与外带预订' },
       pitch: { en: 'Families order rendang and ketupat early. Post during Ramadan, before the rush.', zh: '家家户户都会提早订仁当和马来粽，斋月期间就要发，赶在高峰前。' },
       owner: 'optional',
@@ -325,7 +335,7 @@ window.RM_RECIPES = {
       hashtags: ['#hariraya2027', '#sgfood', '#halalfoodsg', '#rendang', '#bukapuasa', '#开斋节'],
       editTips: [
         { en: 'Use warm, gentle music — traditional Raya songs work well; avoid loud party tracks.', zh: '用温暖柔和的音乐，传统开斋节歌曲就很好，别用吵闹的派对音乐。' },
-        { en: 'In CapCut, keep the order deadline and WhatsApp on screen for the last 3 seconds.', zh: '在 CapCut 里把截止日期和 WhatsApp 挂在最后 3 秒。' }
+        { en: 'When editing, keep the order deadline and WhatsApp on screen for the last 3 seconds.', zh: '剪辑时把截止日期和 WhatsApp 挂在最后 3 秒。' }
       ],
       pitfalls: [
         { en: 'Only show a halal logo if your stall is MUIS-certified.', zh: '有 MUIS 清真认证才放清真标志。' },
@@ -338,7 +348,8 @@ window.RM_RECIPES = {
     {
       id: 'deepavali',
       goal: 'festive',
-      formats: ['restaurant', 'bakery', 'halal', 'cloud', 'hawker'],
+      formats: ['restaurant', 'stall', 'caterer', 'kiosk'],
+      cuisines: ['indian'],
       title: { en: 'Deepavali sweets & festive bundles', zh: '屠妖节甜点与节日套餐' },
       pitch: { en: 'Murukku, sweets and banana leaf sets get pre-ordered weeks ahead. Post 3–4 weeks before.', zh: '印度脆饼、甜点和蕉叶饭提前几周就有人订，节前 3–4 周发。' },
       owner: 'optional',
@@ -370,7 +381,7 @@ window.RM_RECIPES = {
       caption: { en: 'Happy Deepavali from {name} 🪔 {dish} {price} and festive boxes, handmade in small batches. WhatsApp to pre-order. 📍 {addr}', zh: '{name}祝大家屠妖节快乐 🪔 {dish} {price}，还有节日礼盒，小批手工做。WhatsApp 预订。📍{addr}' },
       hashtags: ['#deepavali2027', '#sgfood', '#murukku', '#littleindiasg', '#屠妖节'],
       editTips: [
-        { en: 'Film near warm light (lamps, fairy lights); in CapCut "Adjust → Saturation", add just a little colour.', zh: '在暖光旁边拍（油灯、串灯）；CapCut「调节 → 饱和度」稍微调高一点就好。' },
+        { en: 'Film near warm light (lamps, fairy lights); when editing, raise the saturation just a little.', zh: '在暖光旁边拍（油灯、串灯）；剪辑时把饱和度稍微调高一点就好。' },
         { en: 'Keep the pre-order deadline on screen for the last 3 seconds.', zh: '最后 3 秒把预订截止日一直挂在画面上。' }
       ],
       pitfalls: [
@@ -383,7 +394,8 @@ window.RM_RECIPES = {
     {
       id: 'mooncake',
       goal: 'festive',
-      formats: ['bakery', 'restaurant', 'cafe'],
+      formats: ['restaurant', 'cafe', 'kiosk', 'caterer'],
+      cuisines: ['chinese'],
       title: { en: 'Mid-Autumn mooncake pre-orders', zh: '中秋月饼预订' },
       pitch: { en: 'Mooncake boxes are bought weeks ahead as gifts. Open early-bird pre-orders in August.', zh: '月饼礼盒大多提前几周买来送人，8 月就开早鸟预订。' },
       owner: 'optional',
@@ -415,7 +427,7 @@ window.RM_RECIPES = {
       caption: { en: 'Mid-Autumn mooncakes from {name} 🥮 {dish} {price}, handmade. Early-bird pre-orders on WhatsApp. 📍 {addr}', zh: '{name}中秋月饼 🥮 {dish} {price}，手工做。早鸟预订请 WhatsApp。📍{addr}' },
       hashtags: ['#midautumn2027', '#mooncake', '#sgfood', '#sgbakery', '#中秋节'],
       editTips: [
-        { en: "Slow the cut-open shot to 0.5× in CapCut \"Speed\" — it's the money shot.", zh: '在 CapCut「变速」里把切开的镜头放慢到 0.5 倍，这是最吸睛的一幕。' },
+        { en: "Slow the cut-open shot to 0.5× with the speed tool — it's the money shot.", zh: '剪辑时用「变速」把切开的镜头放慢到 0.5 倍，这是最吸睛的一幕。' },
         { en: 'Put the early-bird deadline in big text for the last 3 seconds.', zh: '最后 3 秒用大字写早鸟截止日期。' }
       ],
       pitfalls: [
@@ -428,7 +440,7 @@ window.RM_RECIPES = {
     {
       id: 'grand-opening',
       goal: 'business',
-      formats: ['hawker', 'zichar', 'kopitiam', 'cafe', 'bakery', 'halal', 'restaurant', 'cloud'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'fastfood', 'kiosk', 'pub', 'caterer'],
       title: { en: 'Grand opening', zh: '新店开业' },
       pitch: { en: 'Tell the neighbourhood the date, the dish and the opening promo — a week before you open.', zh: '开业前一周告诉街坊：哪天开、卖什么、开业有什么优惠。' },
       owner: 'optional',
@@ -460,7 +472,7 @@ window.RM_RECIPES = {
       caption: { en: 'New in {area}! {name} opens soon — {dish} {price}. Come say hi on opening day 🎉 📍 {addr}', zh: '{area}新店！{name}即将开业，{dish} {price}。开业当天来打个招呼 🎉 📍{addr}' },
       hashtags: ['#sgfood', '#newinsg', '#grandopening', '#sgeats', '#新店开业'],
       editTips: [
-        { en: "Post twice: a teaser with the date, then a \"we're open\" version — duplicate the project in CapCut and swap the hook.", zh: '发两次：先发带日期的预告，开业当天再发「开张了」版本。在 CapCut 里复制项目、换掉开头就行。' },
+        { en: "Post twice: a teaser with the date, then a \"we're open\" version — duplicate the project and swap the hook.", zh: '发两次：先发带日期的预告，开业当天再发「开张了」版本。剪辑时复制项目、换掉开头就行。' },
         { en: 'Keep the address on screen for the last 3 seconds.', zh: '最后 3 秒一直显示地址。' }
       ],
       pitfalls: [
@@ -473,7 +485,7 @@ window.RM_RECIPES = {
     {
       id: 'relocation',
       goal: 'business',
-      formats: ['hawker', 'zichar', 'kopitiam', 'cafe', 'bakery', 'halal', 'restaurant'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'kiosk', 'pub'],
       title: { en: "We're moving", zh: '搬迁通知' },
       pitch: { en: 'Keep your regulars: show the new place and the date, and that the taste and the boss stay the same.', zh: '留住熟客：讲清楚新地址和搬迁日期，味道和老板都不变。' },
       owner: 'optional',
@@ -506,7 +518,7 @@ window.RM_RECIPES = {
       hashtags: ['#sgfood', '#hawkerfood', '#wearemoving', '#supportlocal', '#新加坡美食'],
       editTips: [
         { en: 'Show the new address in big text for at least 3 seconds — people screenshot it.', zh: '新地址用大字显示至少 3 秒，大家会截图。' },
-        { en: 'Add a simple map-pin sticker in CapCut next to the new address.', zh: '在 CapCut 里新地址旁边加个地图定位贴纸。' }
+        { en: 'Add a simple map-pin sticker next to the new address.', zh: '剪辑时在新地址旁边加个地图定位贴纸。' }
       ],
       pitfalls: [
         { en: 'Pin this video on your profile until a month after the move.', zh: '搬迁后一个月内都把这条视频置顶。' },
@@ -518,7 +530,7 @@ window.RM_RECIPES = {
     {
       id: 'price-up',
       goal: 'business',
-      formats: ['hawker', 'zichar', 'kopitiam', 'cafe', 'bakery', 'halal', 'restaurant'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'kiosk', 'caterer'],
       title: { en: 'Price adjustment, explained honestly', zh: '涨价说明' },
       pitch: { en: 'Say it before customers notice: what changes, what stays the same, and thank you.', zh: '在客人发现之前先说清楚：什么变了、什么不变，再说声谢谢。' },
       owner: 'required',
@@ -551,7 +563,7 @@ window.RM_RECIPES = {
       hashtags: ['#sgfood', '#supportlocal', '#hawkerculture', '#sgeats', '#新加坡美食'],
       editTips: [
         { en: 'No trending music — use soft background music or none, so it feels sincere.', zh: '不要用热门歌，放轻音乐或干脆不放，才显得真诚。' },
-        { en: "Keep the owner's real voice and add CapCut auto-captions; check every word.", zh: '保留老板原声，加 CapCut 自动字幕，每个字都要核对。' }
+        { en: "Keep the owner's real voice and add auto-captions; check every word.", zh: '保留老板原声，加自动字幕，每个字都要核对。' }
       ],
       pitfalls: [
         { en: "Don't blame customers, suppliers or anyone else — just say costs went up.", zh: '不要怪客人、供应商或任何人，只说成本涨了就好。' },
@@ -564,7 +576,7 @@ window.RM_RECIPES = {
     {
       id: 'hiring',
       goal: 'business',
-      formats: ['hawker', 'zichar', 'kopitiam', 'cafe', 'bakery', 'halal', 'restaurant', 'cloud'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'fastfood', 'kiosk', 'pub', 'caterer'],
       title: { en: "We're hiring", zh: '招人' },
       pitch: { en: "Show the real team and the real job. Job seekers want to see who they'll work with.", zh: '拍真实的团队和工作内容。找工作的人想看清楚跟谁一起做。' },
       owner: 'optional',
@@ -597,7 +609,7 @@ window.RM_RECIPES = {
       hashtags: ['#sgjobs', '#sghiring', '#fnbjobs', '#sgfood', '#新加坡招聘'],
       editTips: [
         { en: 'Put "WhatsApp us" on screen from the halfway point, not only at the end.', zh: '从一半开始就把「WhatsApp 我们」放在画面上，别只放结尾。' },
-        { en: 'Use upbeat music and quick cuts in CapCut so the job looks lively, not tiring.', zh: '在 CapCut 里用轻快音乐、快节奏剪辑，让工作看起来有活力，而不是累。' }
+        { en: 'Use upbeat music and quick cuts so the job looks lively, not tiring.', zh: '用轻快音乐、快节奏剪辑，让工作看起来有活力，而不是累。' }
       ],
       pitfalls: [
         { en: "Don't put salary numbers in the video; discuss pay on WhatsApp.", zh: '视频里不写薪水数字，薪资在 WhatsApp 上谈。' },
@@ -610,7 +622,7 @@ window.RM_RECIPES = {
     {
       id: 'heritage',
       goal: 'proof',
-      formats: ['hawker', 'zichar', 'kopitiam', 'bakery', 'halal', 'restaurant'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'caterer'],
       title: { en: 'Second generation takes over', zh: '老店传承 / 第二代接班' },
       pitch: { en: 'Old photos, parent and child at the stall. The story regulars love to share.', zh: '老照片、两代人同在摊位上，熟客最爱转发的故事。' },
       owner: 'required',
@@ -642,7 +654,7 @@ window.RM_RECIPES = {
       caption: { en: 'Started by my parents, now cooked by me. Same {dish}, same recipe at {name} ❤️ 📍 {addr}', zh: '爸妈开的摊，现在换我来煮。{name}的{dish}，还是同一个配方 ❤️ 📍{addr}' },
       hashtags: ['#sgfood', '#hawkerculture', '#hawkerheritage', '#supportlocal', '#老字号'],
       editTips: [
-        { en: "Put the old photo and today's shot side by side for 2 seconds in CapCut (\"Overlay\").", zh: '在 CapCut 里用「画中画」把老照片和今天的画面并排放 2 秒。' },
+        { en: "Put the old photo and today's shot side by side for 2 seconds (picture-in-picture).", zh: '剪辑时用「画中画」把老照片和今天的画面并排放 2 秒。' },
         { en: 'Use soft music and keep both voices clear; subtitle dialect lines in English and Chinese.', zh: '用轻音乐，两个人的声音都要清楚；方言台词要加中英字幕。' }
       ],
       pitfalls: [
@@ -655,7 +667,7 @@ window.RM_RECIPES = {
     {
       id: 'media-feature',
       goal: 'proof',
-      formats: ['hawker', 'zichar', 'kopitiam', 'cafe', 'bakery', 'halal', 'restaurant'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'pub', 'caterer'],
       title: { en: 'As featured in the news', zh: '上了媒体 / 必比登推荐' },
       pitch: { en: 'Turn the clipping on your wall into trust: show it, then show the dish.', zh: '把墙上的剪报变成信任：先拍报道，再拍菜。' },
       owner: 'optional',
@@ -686,7 +698,7 @@ window.RM_RECIPES = {
       caption: { en: 'Yes, we were in the news! Same {dish} at {price}, still made the same way. 📍 {addr}', zh: '对，我们上过报纸！{dish}还是{price}，还是一样的做法。📍{addr}' },
       hashtags: ['#sgfood', '#hawkerfood', '#asfeaturedin', '#sgeats', '#新加坡美食'],
       editTips: [
-        { en: 'Zoom into the headline with CapCut "Keyframe" so the clipping is readable on a phone.', zh: '用 CapCut「关键帧」放大标题，让手机上也看得清剪报。' },
+        { en: 'Zoom into the headline with a keyframe zoom so the clipping is readable on a phone.', zh: '剪辑时用「关键帧」放大标题，让手机上也看得清剪报。' },
         { en: 'Type the media name as on-screen text — small clippings are hard to read.', zh: '把媒体名称打成字幕，剪报太小看不清。' }
       ],
       pitfalls: [
@@ -700,7 +712,7 @@ window.RM_RECIPES = {
     {
       id: 'customer-voice',
       goal: 'proof',
-      formats: ['hawker', 'zichar', 'kopitiam', 'cafe', 'bakery', 'halal', 'restaurant'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'fastfood', 'kiosk', 'pub', 'caterer'],
       title: { en: 'Real customer reactions', zh: '客人真实反应' },
       pitch: { en: 'First bites and one-line reviews from real regulars. Always ask before you film.', zh: '真实熟客的第一口和一句评价。拍之前一定要先问。' },
       owner: 'optional',
@@ -732,7 +744,7 @@ window.RM_RECIPES = {
       caption: { en: 'We asked our regulars for an honest review of our {dish} 😄 What would you say? 📍 {addr}', zh: '我们请熟客老实评价{dish} 😄 你会怎么说？📍{addr}' },
       hashtags: ['#sgfood', '#realreview', '#hawkerfood', '#sgeats', '#新加坡美食'],
       editTips: [
-        { en: 'Open on the best reaction, even if you filmed it last — reorder the clips in CapCut.', zh: '把最好的反应放在最前面，就算是最后拍的，也在 CapCut 里调到开头。' },
+        { en: 'Open on the best reaction, even if you filmed it last — reorder the clips when editing.', zh: '把最好的反应放在最前面，就算是最后拍的，剪辑时也调到开头。' },
         { en: "Subtitle every review exactly as said; don't change their words.", zh: '每句评价按原话上字幕，不要改客人的话。' }
       ],
       pitfalls: [
@@ -746,7 +758,7 @@ window.RM_RECIPES = {
     {
       id: 'delivery',
       goal: 'channel',
-      formats: ['cloud', 'zichar', 'cafe', 'bakery', 'halal', 'restaurant', 'hawker'],
+      formats: ['kiosk', 'restaurant', 'stall', 'cafe', 'fastfood', 'caterer'],
       title: { en: 'Order us on GrabFood / foodpanda', zh: '引导去 GrabFood / foodpanda 下单' },
       pitch: { en: 'Show it arrives hot and well packed, then tell people exactly what to search.', zh: '让客人看到包装稳、送到还是热的，再告诉他们搜什么。' },
       owner: 'optional',
@@ -778,7 +790,7 @@ window.RM_RECIPES = {
       hashtags: ['#sgfood', '#grabfoodsg', '#foodpandasg', '#sgdelivery', '#新加坡外卖'],
       editTips: [
         { en: "Show your shop page in the app for the last 3 seconds — that's the call to action.", zh: '最后 3 秒拍外卖平台上的店铺页面，这就是引导下单。' },
-        { en: 'Speed packing up to 1.5× in CapCut, but keep the steam shot at normal speed.', zh: '在 CapCut 里把打包加速到 1.5 倍，冒热气的镜头保持原速。' }
+        { en: 'Speed packing up to 1.5×, but keep the steam shot at normal speed.', zh: '剪辑时把打包加速到 1.5 倍，冒热气的镜头保持原速。' }
       ],
       pitfalls: [
         { en: "Don't say you're an official partner or use the apps' logos as if they sponsor you.", zh: '别说自己是平台官方合作伙伴，也别把平台标志用得像赞助一样。' },
@@ -790,7 +802,7 @@ window.RM_RECIPES = {
     {
       id: 'new-launch',
       goal: 'channel',
-      formats: ['hawker', 'zichar', 'kopitiam', 'cafe', 'bakery', 'halal', 'restaurant', 'cloud'],
+      formats: ['stall', 'coffeeshop', 'restaurant', 'cafe', 'fastfood', 'kiosk', 'pub', 'caterer'],
       title: { en: 'New dish launch / 1-for-1', zh: '新品上市 / 买一送一' },
       pitch: { en: 'A new dish, a limited-time offer and a clear end date give people a reason to come this week.', zh: '新菜 + 限时优惠 + 明确截止日，让人这周就想来。' },
       owner: 'optional',
@@ -823,7 +835,7 @@ window.RM_RECIPES = {
       caption: { en: 'New at {name}: {dish}, {price}. Limited-time offer — come try it this week! 📍 {addr}', zh: '{name}新品：{dish}，{price}。限时优惠，这周就来试！📍{addr}' },
       hashtags: ['#sgfood', '#newmenu', '#1for1sg', '#sgeats', '#新品'],
       editTips: [
-        { en: 'Slow the reveal to 0.5× in CapCut, then snap back to normal speed on the next shot.', zh: '在 CapCut 里把揭晓那一下放慢到 0.5 倍，下一个镜头再回到原速。' },
+        { en: 'Slow the reveal to 0.5×, then snap back to normal speed on the next shot.', zh: '剪辑时把揭晓那一下放慢到 0.5 倍，下一个镜头再回到原速。' },
         { en: 'Keep the offer and end date on screen for the last 3 seconds.', zh: '最后 3 秒把优惠和截止日期一直挂在画面上。' }
       ],
       pitfalls: [

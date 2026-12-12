@@ -101,7 +101,7 @@
       </table>`;
   }
 
-  /** Everything around the script: cover, caption, hashtags, timing, pitfalls, CapCut tips. */
+  /** Everything around the script: cover, caption, hashtags, timing, pitfalls, editing tips. */
   function extrasHTML(recipe, d, opts = {}) {
     const s = shop(d);
     const list = arr => `<ul class="tips">${arr.map(x => `<li>${bi(esc(x.en), esc(x.zh))}</li>`).join('')}</ul>`;
@@ -114,7 +114,7 @@
           <p class="caption-text" data-copy-src>${bi(cap.en, cap.zh)}<br><span class="muted">${tags}</span></p></div>
         <div class="ex"><h4>${bi('When to post', '什么时候发')}</h4><p>${bi(esc(recipe.when.en), esc(recipe.when.zh))}</p></div>
         <div class="ex"><h4>${bi('Avoid these', '避坑')}</h4>${list(recipe.pitfalls)}</div>
-        ${opts.tips === false ? '' : `<div class="ex ex-capcut"><h4>${bi('If you edit it yourself in CapCut', '如果你自己用 CapCut 剪')}</h4>${list(recipe.editTips)}</div>`}
+        ${opts.tips === false ? '' : `<div class="ex ex-edit"><h4>${bi('If you edit it yourself', '如果你自己剪')}</h4>${list(recipe.editTips)}</div>`}
       </div>`;
   }
 
@@ -135,6 +135,13 @@
   const pct = n => Math.round(n * 100) + '%';
   const k = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
 
+  /** "For Malay / halal" note on festival recipes (cuisine is separate from the SSIC format). */
+  function cuisineHTML(r) {
+    if (!r.cuisines || !r.cuisines.length) return '';
+    const c = r.cuisines.map(k => DATA.cuisines[k]).filter(Boolean);
+    return `<span class="cuisine">${bi('For ' + c.map(x => x.en).join(' / '), '适合' + c.map(x => x.zh).join(' / '))}</span>`;
+  }
+
   /** Library card. */
   function cardHTML(r) {
     const g = DATA.goals[r.goal] || { en: r.goal, zh: r.goal };
@@ -143,13 +150,13 @@
       <div class="rcard-top"><span class="tag ${r.goal === 'festive' ? 'red' : r.goal === 'proof' ? 'yellow' : ''}">${bi(g.en, g.zh)}</span><span class="rcard-len">${r.length}s</span></div>
       <h3>${bi(esc(r.title.en), esc(r.title.zh))}</h3>
       <p>${bi(esc(r.pitch.en), esc(r.pitch.zh))}</p>
-      <div class="rcard-meta"><span>${bi(`Film in ${r.filmMin} min`, `拍 ${r.filmMin} 分钟`)}</span><span>${own}</span></div>
+      <div class="rcard-meta"><span>${bi(`Film in ${r.filmMin} min`, `拍 ${r.filmMin} 分钟`)}</span><span>${own}</span>${cuisineHTML(r)}</div>
       <div class="rcard-stats"><span><b>${pct(r.stats.completion)}</b>${bi('avg. completion', '平均完播率')}</span><span><b>${r.stats.videos}</b>${bi('videos made', '已用条数')}</span></div>
     </a>`;
   }
 
   RM.recipes = {
-    data: DATA, list: () => DATA.list, get, shop, fill, build, scriptHTML, extrasHTML, previewVideo, cardHTML, ownerOn,
+    data: DATA, list: () => DATA.list, get, shop, fill, build, scriptHTML, extrasHTML, previewVideo, cardHTML, cuisineHTML, ownerOn,
     title: id => { const r = get(id); return r ? r.title : null; }, pct, k, esc
   };
 })();
