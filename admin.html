@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>运营后台 — ReelMakan（演示）</title>
+<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#e8452c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="好味短片">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+</head>
+<body class="lang-zh admin-body" data-force-lang="zh">
+
+<div class="demo-bar"><b>演示站</b> —— 运营后台，只有你能看到。数据为示例；在下单页提交的订单会出现在「待付款」列。</div>
+
+<header class="site-header">
+  <div class="container nav" style="width:min(1400px,96vw)">
+    <a class="logo" href="index.html"><span class="logo-mark">RM</span>运营后台 <small>ReelMakan</small></a>
+    <nav class="nav-links">
+      <a href="index.html">官网</a>
+      <a href="order.html">下单页</a>
+      <a href="review.html">审片页</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="padding:28px 0 70px;width:min(1400px,96vw)">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+    <div>
+      <h2 style="margin:0">今天要你处理的：<span id="todoCount" style="color:var(--chili)">3</span> 件</h2>
+      <p class="muted" style="margin:4px 0 0">其余的步骤都由系统和 AI 自动完成。你只管四个关口：收款开户、成片把关、对外发信、客户投诉。</p>
+    </div>
+    <span class="pill" id="today"></span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span>本月收入</span><b>S$2,846</b><span class="small ok">↑ 比上月多 38%</span></div>
+    <div class="kpi"><span>进行中订单</span><b id="kpiActive">9</b><span class="small">月包客户 6 个</span></div>
+    <div class="kpi"><span>待你把关</span><b id="kpiQa" style="color:var(--chili)">3</b><span class="small">平均每条 2 分钟</span></div>
+    <div class="kpi"><span>一次通过率（近 20 条）</span><b id="kpiPass">85%</b><span class="small">≥90% 才改为抽检</span></div>
+    <div class="kpi"><span>每条 AI + 渲染成本</span><b>¥4.1</b><span class="small">外包剪辑约 ¥110–200/条</span></div>
+  </div>
+
+  <div class="card" style="padding:18px">
+    <h3 style="font-size:17px">订单流转</h3>
+    <div class="kanban" id="kanban" style="grid-template-columns:repeat(7,minmax(150px,1fr))"></div>
+  </div>
+
+  <div class="admin-grid">
+    <div class="card">
+      <h3 style="font-size:17px">成片把关队列 <span class="muted small" style="font-weight:600">AI 质检已通过，等你点头才发给客户</span></h3>
+      <div id="qaList"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3 style="font-size:17px">什么时候可以改为抽检</h3>
+        <p class="small muted" style="margin:0 0 8px">规则：连续 20 条一次通过率达到 90% 以上，改为每 5 条看 1 条。</p>
+        <div style="height:12px;background:var(--line);border-radius:12px;overflow:hidden"><div id="passBar" style="height:100%;width:85%;background:var(--pandan)"></div></div>
+        <p class="small" style="margin:8px 0 0" id="passText">近 20 条里 17 条一次通过（85%），还差 1 条。</p>
+        <div class="bar-chart" style="margin-bottom:26px">
+          <div style="height:60%"><span>周一</span></div><div style="height:72%"><span>周二</span></div><div style="height:66%"><span>周三</span></div><div style="height:80%"><span>周四</span></div><div style="height:78%"><span>周五</span></div><div style="height:88%"><span>周六</span></div><div style="height:85%"><span>今天</span></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3 style="font-size:17px">告警</h3>
+        <div class="comment"><span class="pill yellow">费用</span> RM-261208-3307 已改稿 3 次，AI 调用费 ¥17.6，接近单笔上限 ¥20。到上限会自动暂停并通知你。</div>
+        <div class="comment"><span class="pill red">素材</span> 林记煮炒 补拍提醒已发 2 次，48 小时没有上传。建议你在 WhatsApp 上亲自问一句。</div>
+        <div class="comment"><span class="pill green">续费</span> Kopi &amp; Co 月包 12/31 到期，续费提醒邮件已自动发送。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3 style="font-size:17px">每日中文日报 <span class="muted small" style="font-weight:600">每天 21:00 自动发到你的邮箱</span></h3>
+    <div class="report" id="report"></div>
+  </div>
+</main>
+
+<div class="toast"></div>
+<script src="assets/common.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

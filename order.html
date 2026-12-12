@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order — ReelMakan (Demo)</title>
+<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#e8452c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="好味短片">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+</head>
+<body class="lang-en has-mbar">
+
+<div class="demo-bar">
+  <span class="en"><b>DEMO</b> — no payment is taken. Orders are saved only in this browser.</span>
+  <span class="zh"><b>演示站</b> —— 不会真的收款，订单只保存在本浏览器里。</span>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html"><span class="logo-mark">RM</span>ReelMakan <small>好味短片</small></a>
+    <nav class="nav-links">
+      <a href="index.html#how"><span class="en">How it works</span><span class="zh">怎么做</span></a>
+      <a href="index.html#samples"><span class="en">Samples</span><span class="zh">样片</span></a>
+      <a href="index.html#pricing"><span class="en">Pricing</span><span class="zh">价格</span></a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-toggle"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+  </div>
+</header>
+
+<section class="container page-head">
+  <span class="eyebrow"><span class="en">New order</span><span class="zh">新订单</span></span>
+  <h2><span class="en">Let's make your first video</span><span class="zh">来做你的第一条视频</span></h2>
+  <p class="muted"><span class="en">About 5 minutes. You'll get your filming script at step 3 — before you pay anything.</span><span class="zh">大约 5 分钟。第 3 步就能拿到拍摄脚本，付款前就能看到。</span></p>
+</section>
+
+<div class="container order-layout">
+  <main>
+    <div class="stepper" id="stepper">
+      <div data-step="0"><b>STEP 1</b><span class="en">Package</span><span class="zh">选套餐</span></div>
+      <div data-step="1"><b>STEP 2</b><span class="en">Your restaurant</span><span class="zh">餐厅信息</span></div>
+      <div data-step="2"><b>STEP 3</b><span class="en">Filming script</span><span class="zh">拍摄脚本</span></div>
+      <div data-step="3"><b>STEP 4</b><span class="en">Upload clips</span><span class="zh">上传素材</span></div>
+      <div data-step="4"><b>STEP 5</b><span class="en">Confirm</span><span class="zh">确认</span></div>
+    </div>
+
+    <form id="orderForm" class="card" novalidate>
+      <!-- STEP 1 -->
+      <section class="panel" data-panel="0">
+        <div class="field">
+          <span class="label"><span class="en">Package</span><span class="zh">套餐</span></span>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="plan" value="trial"><span><b><span class="en">Trial</span><span class="zh">试单</span></b>S$39<em><span class="en">1 video</span><span class="zh">1 条</span></em></span></label>
+            <label class="choice"><input type="radio" name="plan" value="p4"><span><b><span class="en">Starter</span><span class="zh">入门</span></b>S$199/mo<em><span class="en">4 videos</span><span class="zh">4 条</span></em></span></label>
+            <label class="choice"><input type="radio" name="plan" value="p8"><span><b><span class="en">Growth</span><span class="zh">成长</span></b>S$349/mo<em><span class="en">8 videos</span><span class="zh">8 条</span></em></span></label>
+            <label class="choice"><input type="radio" name="plan" value="p12"><span><b><span class="en">Pro</span><span class="zh">专业</span></b>S$469/mo<em><span class="en">12 videos</span><span class="zh">12 条</span></em></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label"><span class="en">First video format</span><span class="zh">第一条视频类型</span></span>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="type" value="template"><span><b><span class="en">Shop-visit</span><span class="zh">探店模板</span></b><em><span class="en">Hook → dishes → address</span><span class="zh">钩子 → 菜品 → 地址</span></em></span></label>
+            <label class="choice"><input type="radio" name="type" value="owner"><span><b><span class="en">Owner on camera</span><span class="zh">老板出镜</span></b><em><span class="en">We write your lines</span><span class="zh">台词我们写</span></em></span></label>
+            <label class="choice"><input type="radio" name="type" value="launch"><span><b><span class="en">New menu / promo</span><span class="zh">新品 / 促销</span></b><em><span class="en">Clear offer &amp; deadline</span><span class="zh">优惠和期限</span></em></span></label>
+            <label class="choice"><input type="radio" name="type" value="festive"><span><b><span class="en">Festive / CNY</span><span class="zh">节日 / 新年</span></b><em><span class="en">Bookings before the rush</span><span class="zh">抢先拿预订</span></em></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label"><span class="en">Video length</span><span class="zh">视频长度</span></span>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="length" value="20"><span><b>20s</b><em><span class="en">included</span><span class="zh">已含</span></em></span></label>
+            <label class="choice"><input type="radio" name="length" value="30"><span><b>30s</b><em><span class="en">included</span><span class="zh">已含</span></em></span></label>
+            <label class="choice"><input type="radio" name="length" value="40"><span><b>40s</b><em>+S$10 / <span class="en">video</span><span class="zh">条</span></em></span></label>
+            <label class="choice"><input type="radio" name="length" value="60"><span><b>60s</b><em>+S$20 / <span class="en">video</span><span class="zh">条</span></em></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label"><span class="en">Subtitles &amp; extras</span><span class="zh">字幕和附加项</span></span>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="subs" value="bi"><span><b>EN + 中文</b><em><span class="en">default</span><span class="zh">默认</span></em></span></label>
+            <label class="choice"><input type="radio" name="subs" value="en"><span><b><span class="en">English only</span><span class="zh">仅英文</span></b></span></label>
+            <label class="choice"><input type="radio" name="subs" value="zh"><span><b><span class="en">Chinese only</span><span class="zh">仅中文</span></b></span></label>
+          </div>
+          <div class="choice-grid" style="margin-top:10px">
+            <label class="choice"><input type="checkbox" name="xhs"><span><b><span class="en">+ 小红书 cut</span><span class="zh">+ 小红书版</span></b><em id="xhsHint">+S$15 / <span class="en">video</span><span class="zh">条</span></em></span></label>
+            <label class="choice"><input type="checkbox" name="rush"><span><b><span class="en">24h rush</span><span class="zh">24 小时加急</span></b><em id="rushHint">+30%</em></span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="panel" data-panel="1">
+        <div class="row-2">
+          <div class="field"><label for="name"><span class="en">Restaurant / stall name *</span><span class="zh">餐厅 / 摊位名 *</span></label><input id="name" name="name" type="text" required data-ph-en="e.g. Ah Huat Claypot Rice" data-ph-zh="例：亚发瓦煲饭"></div>
+          <div class="field"><label for="cuisine"><span class="en">Type</span><span class="zh">类型</span></label>
+            <select id="cuisine" name="cuisine">
+              <option value="hawker">Hawker stall · 小贩摊位</option>
+              <option value="zichar">Zi char · 煮炒</option>
+              <option value="cafe">Café / kopitiam · 咖啡店</option>
+              <option value="restaurant">Restaurant · 餐厅</option>
+              <option value="bakery">Bakery / dessert · 烘焙甜品</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="address"><span class="en">Address (shown in video) *</span><span class="zh">地址（会显示在视频里）*</span></label><input id="address" name="address" type="text" required data-ph-en="e.g. Bukit Merah Food Centre #01-12" data-ph-zh="例：红山熟食中心 #01-12"></div>
+          <div class="field"><label for="hours"><span class="en">Opening hours</span><span class="zh">营业时间</span></label><input id="hours" name="hours" type="text" data-ph-en="e.g. 11am–2pm, closed Mon" data-ph-zh="例：11am–2pm，周一休息"></div>
+        </div>
+        <div class="field">
+          <span class="label"><span class="en">Signature dishes &amp; prices *</span><span class="zh">招牌菜和价格 *</span></span>
+          <div id="dishes" style="display:grid;gap:8px"></div>
+          <div class="hint"><span class="en">Shown exactly as you type them. Our AI never changes dish names or prices.</span><span class="zh">完全按你填的显示，AI 不会改菜名和价格。</span></div>
+        </div>
+        <div class="field"><label for="selling"><span class="en">What makes you special? (one sentence)</span><span class="zh">你家最特别的是什么？（一句话）</span></label><input id="selling" name="selling" type="text" data-ph-en="e.g. We still cook every pot over charcoal" data-ph-zh="例：每一煲都还是用炭火煮的"></div>
+        <div class="row-2">
+          <div class="field"><label for="years"><span class="en">Years in business</span><span class="zh">开店几年</span></label><input id="years" name="years" type="number" min="0" data-ph-en="e.g. 20" data-ph-zh="例：20"></div>
+          <div class="field"><label for="promo"><span class="en">Promotion (optional)</span><span class="zh">优惠活动（选填）</span></label><input id="promo" name="promo" type="text" data-ph-en="e.g. 1-for-1 until 31 Jan" data-ph-zh="例：1 月 31 日前买一送一"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="owner"><span class="en">Will someone appear on camera?</span><span class="zh">有人出镜吗？</span></label>
+            <select id="owner" name="owner">
+              <option value="no">No — food &amp; hands only · 不出镜，只拍菜和手</option>
+              <option value="yes">Yes — please write lines · 出镜，请帮我写台词</option>
+            </select>
+          </div>
+          <div class="field"><label for="speak"><span class="en">Speaking language</span><span class="zh">出镜说什么语言</span></label>
+            <select id="speak" name="speak">
+              <option value="en">English</option>
+              <option value="zh">华语 Mandarin</option>
+              <option value="sg">Singlish</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="contact"><span class="en">Your name *</span><span class="zh">联系人 *</span></label><input id="contact" name="contact" type="text" required></div>
+          <div class="field"><label for="phone"><span class="en">WhatsApp / email *</span><span class="zh">WhatsApp / 邮箱 *</span></label><input id="phone" name="phone" type="text" required data-ph-en="+65 9xxx xxxx" data-ph-zh="+65 9xxx xxxx"></div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="panel" data-panel="2">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div>
+            <h3 style="margin:0"><span class="en">Your filming script</span><span class="zh">你的拍摄脚本</span></h3>
+            <p class="muted small" style="margin:2px 0 0"><span class="en">Film each shot in order. Hold every shot a little longer than shown — we'll trim.</span><span class="zh">按顺序拍每个镜头，每个镜头比写的多拍一两秒，我们来剪。</span></p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn btn-ghost btn-sm" id="regen"><span class="en">Another hook</span><span class="zh">换个开头</span></button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()"><span class="en">Print</span><span class="zh">打印</span></button>
+          </div>
+        </div>
+        <div class="script-wrap" id="scriptOut"></div>
+        <h3 style="margin-top:26px;font-size:17px"><span class="en">Before you film</span><span class="zh">拍之前看一下</span></h3>
+        <ul class="checklist">
+          <li><span class="en">Hold the phone vertically (portrait)</span><span class="zh">手机竖着拍</span></li>
+          <li><span class="en">Wipe the camera lens</span><span class="zh">先擦一下镜头</span></li>
+          <li><span class="en">Film near a window or under bright lights</span><span class="zh">靠窗或在明亮的灯下拍</span></li>
+          <li><span class="en">Hold still 3–5 seconds per shot</span><span class="zh">每个镜头稳住 3–5 秒</span></li>
+          <li><span class="en">Quiet hour = cleaner sound</span><span class="zh">不忙的时候拍，声音更干净</span></li>
+          <li><span class="en">Ask customers before filming their faces</span><span class="zh">拍到客人的脸要先问过</span></li>
+        </ul>
+        <div class="note"><span class="en">Demo note: this script is built from templates in your browser. In production an AI model writes it from your answers, and you can ask for changes.</span><span class="zh">演示说明：这份脚本是浏览器里用模板生成的。正式版由 AI 根据你的回答来写，可以要求修改。</span></div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="panel" data-panel="3">
+        <h3 style="margin-top:0"><span class="en">Upload your clips</span><span class="zh">上传素材</span></h3>
+        <p class="muted small"><span class="en">We check each clip as soon as it's added: orientation, length, resolution and brightness. You can also skip this and upload later from the link in your email.</span><span class="zh">每段素材加进来就会马上检查：横竖屏、时长、分辨率、亮度。也可以先跳过，之后从邮件里的链接上传。</span></p>
+        <label class="upload" for="files">
+          <strong><span class="en">Click to choose video files</span><span class="zh">点击选择视频文件</span></strong><br>
+          <span class="muted small">MP4 / MOV · <span class="en">checked in your browser, nothing is uploaded in this demo</span><span class="zh">在浏览器里检查，演示版不会上传</span></span>
+          <input id="files" type="file" accept="video/*" multiple hidden>
+        </label>
+        <div style="margin-top:10px"><button type="button" class="btn btn-ghost btn-sm" id="sampleFiles"><span class="en">No clips handy? Try sample results</span><span class="zh">手边没视频？看示例检查结果</span></button></div>
+        <div class="file-list" id="fileList"></div>
+        <div class="note warn" id="reshootNote" style="display:none"></div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="panel" data-panel="4">
+        <div id="confirmBox"></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px">
+          <input type="checkbox" id="agree" style="margin-top:4px">
+          <span><span class="en">I confirm the dish names, prices and address are correct, I have the right to use the footage I upload, and I understand videos are AI-assisted and human-checked. Videos with no feedback within 3 days count as approved.</span><span class="zh">我确认菜名、价格和地址正确，我有权使用上传的素材，并了解视频为 AI 辅助制作、人工把关。3 天内没有反馈视为通过。</span></span>
+        </label>
+      </section>
+
+      <section class="panel" data-panel="5">
+        <div class="done-box" id="doneBox"></div>
+      </section>
+
+      <div class="panel-actions m-bar-mobile" id="actions">
+        <button type="button" class="btn btn-ghost" id="back"><span class="en">Back</span><span class="zh">上一步</span></button>
+        <button type="button" class="m-total" id="mTotal"></button>
+        <button type="button" class="btn btn-primary" id="next"><span class="en">Continue</span><span class="zh">下一步</span></button>
+      </div>
+    </form>
+  </main>
+
+  <aside class="card summary" id="summary"></aside>
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+</div>
+
+<script src="assets/common.js"></script>
+<script src="assets/order.js"></script>
+</body>
+</html>

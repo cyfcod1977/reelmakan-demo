@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review your video — ReelMakan (Demo)</title>
+<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#e8452c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="好味短片">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+</head>
+<body class="lang-en has-mbar">
+
+<div class="demo-bar">
+  <span class="en"><b>DEMO</b> — client review page. Customers open this from a private link in their WhatsApp / email.</span>
+  <span class="zh"><b>演示站</b> —— 客户审片页。客户从 WhatsApp / 邮件里的专属链接打开。</span>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html"><span class="logo-mark">RM</span>ReelMakan <small>好味短片</small></a>
+    <nav class="nav-links"><a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a></nav>
+    <div class="lang-toggle"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+  </div>
+</header>
+
+<section class="container page-head">
+  <span class="eyebrow">RM-261212-4821 · <span class="en">Video 1 of 4</span><span class="zh">第 1 条 / 共 4 条</span></span>
+  <h2>Ah Huat Claypot Rice <span class="muted" style="font-weight:600">· <span class="en">Shop-visit, 30s</span><span class="zh">探店模板，30 秒</span></span></h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap" id="statusPills"></div>
+</section>
+
+<div class="container review-layout">
+  <div>
+    <div class="versions" id="versions"></div>
+    <div class="phone" data-video="hero" data-watermark="1" data-dur="3000" id="player" style="width:100%;max-width:300px"></div>
+    <div class="timeline" id="timeline"><div class="fillbar" id="fillbar"></div></div>
+    <div style="display:flex;justify-content:space-between" class="small muted"><span id="curTime">0:00</span><span>0:30</span></div>
+    <p class="small muted"><span class="en">Watermark is removed after approval. Tap the timeline to jump; yellow dots are comments.</span><span class="zh">确认后去掉水印。点时间轴可以跳转，黄点是留言。</span></p>
+  </div>
+
+  <div>
+    <div class="card" id="reviewCard">
+      <h3><span class="en">Leave a comment at</span><span class="zh">在这个时间点留言：</span> <span id="atTime" style="color:var(--chili)">0:00</span></h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="chips"></div>
+      <textarea id="commentText" data-ph-en="e.g. Make the price bigger, and use more upbeat music" data-ph-zh="例：价格字再大一点，音乐换欢快一点的"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap">
+        <span class="small muted"><span class="en">Write in English or 中文 — either is fine.</span><span class="zh">中文或英文都可以。</span></span>
+        <button class="btn btn-ghost btn-sm" id="addComment"><span class="en">Add comment</span><span class="zh">添加留言</span></button>
+      </div>
+      <div id="comments" style="margin-top:18px"></div>
+      <div class="panel-actions m-bar-mobile">
+        <button class="btn btn-ghost" id="requestChanges"><span class="en">Send changes</span><span class="zh">提交修改</span></button>
+        <button class="btn btn-green" id="approve"><span class="en">Approve &amp; get final video</span><span class="zh">确认通过，拿成片</span></button>
+      </div>
+    </div>
+
+    <div class="card" id="deliverCard" style="display:none">
+      <h3><span class="en">Your video is ready</span><span class="zh">你的视频已完成</span></h3>
+      <p class="muted"><span class="en">Download, copy the caption, post. We'll check in next week to see how it did.</span><span class="zh">下载、复制文案、发布。下周我们会来问问效果如何。</span></p>
+      <div class="grid-2" style="margin:16px 0">
+        <button class="btn btn-primary" data-dl><span class="en">Download MP4 (1080×1920)</span><span class="zh">下载 MP4（1080×1920）</span></button>
+        <button class="btn btn-ghost" data-dl><span class="en">Download cover image</span><span class="zh">下载封面图</span></button>
+        <button class="btn btn-ghost" data-dl><span class="en">小红书 version</span><span class="zh">小红书版</span></button>
+        <button class="btn btn-ghost" data-dl><span class="en">SRT subtitles</span><span class="zh">SRT 字幕文件</span></button>
+      </div>
+      <div class="field">
+        <span class="label">TikTok / Instagram caption</span>
+        <textarea readonly id="capEn">This S$5 claypot rice sells out by 1pm Boss starts prepping at 5am, every pot cooked over charcoal. Don't forget to scrape the crust!
+Bukit Merah Food Centre #01-12 · 11am–2pm, closed Mon
+#sgfood #hawkerfood #claypotrice #sgeats #singaporefood</textarea>
+        <button class="btn btn-ghost btn-sm" data-copy="capEn" style="margin-top:6px"><span class="en">Copy</span><span class="zh">复制</span></button>
+      </div>
+      <div class="field">
+        <span class="label"><span class="en">小红书 caption</span><span class="zh">小红书文案</span></span>
+        <textarea readonly id="capZh">新加坡红山｜1点前就卖光的S$5瓦煲饭
+老板每天5点开始备料，每一煲都用炭火慢慢煮。腊肠+咸鱼，锅巴一定要刮！
+红山熟食中心 #01-12｜11am–2pm 周一休息
+#新加坡美食 #新加坡小贩 #瓦煲饭 #新加坡旅行</textarea>
+        <button class="btn btn-ghost btn-sm" data-copy="capZh" style="margin-top:6px"><span class="en">Copy</span><span class="zh">复制</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/common.js"></script>
+<script src="assets/review.js"></script>
+</body>
+</html>

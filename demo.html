@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>演示导览 — ReelMakan 好味短片</title>
+<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#e8452c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="好味短片">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+</head>
+<body class="lang-zh guide">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="demo.html"><span class="logo-mark">RM</span>ReelMakan <small>好味短片</small></a>
+    <div class="lang-toggle" style="margin-left:auto"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+  </div>
+</header>
+
+<main class="container guide-main">
+  <span class="eyebrow"><span class="en">Demo guide</span><span class="zh">演示导览</span></span>
+  <h2><span class="en">Walk a client through it in 5 minutes</span><span class="zh">5 分钟给客户演示一遍</span></h2>
+  <p class="muted"><span class="en">Go in order. Each card says what to point out.</span><span class="zh">按顺序点开，每张卡片写了要讲的重点。</span></p>
+
+  <div class="guide-list">
+    <a class="guide-card" href="index.html">
+      <span class="g-num">1</span>
+      <div>
+        <span class="tag"><span class="en">Client view</span><span class="zh">客户视角</span></span>
+        <h3><span class="en">Website</span><span class="zh">官网</span></h3>
+        <p><span class="en">“You shoot on your phone, we edit.” Compare with agency prices, swipe through the 4 video formats.</span><span class="zh">讲清楚“你用手机拍，我们来剪”；对比代运营的价格；左右滑动看四种样片。</span></p>
+      </div>
+      <span class="g-go">›</span>
+    </a>
+
+    <div class="guide-card">
+      <span class="g-num">2</span>
+      <div>
+        <span class="tag red"><span class="en">Client view · highlight</span><span class="zh">客户视角 · 重点</span></span>
+        <h3><span class="en">Order → instant filming script</span><span class="zh">下单，马上拿到拍摄脚本</span></h3>
+        <p><span class="en">Step 3 writes a shot-by-shot script with the owner's lines. Step 4: tap “sample results” to show the auto footage check.</span><span class="zh">第 3 步自动写出逐个镜头的脚本，连老板台词都有。第 4 步点“看示例检查结果”，演示素材自动验收。</span></p>
+        <div class="g-actions">
+          <a class="btn btn-primary btn-sm" href="order.html?demo=1&amp;plan=p4"><span class="en">Start with sample data</span><span class="zh">用示例数据开始</span></a>
+          <a class="btn btn-ghost btn-sm" href="order.html"><span class="en">Blank form</span><span class="zh">空白表单</span></a>
+        </div>
+      </div>
+    </div>
+
+    <a class="guide-card" href="review.html">
+      <span class="g-num">3</span>
+      <div>
+        <span class="tag yellow"><span class="en">Client view</span><span class="zh">客户视角</span></span>
+        <h3><span class="en">Review &amp; revisions</span><span class="zh">审片和改稿</span></h3>
+        <p><span class="en">Tap a quick comment chip, add it — show how AI turns it into edit steps. Then approve to get the final video and captions.</span><span class="zh">点一个快捷留言再添加，展示 AI 怎么把意见变成修改步骤；再点确认通过，拿成片和文案。</span></p>
+      </div>
+      <span class="g-go">›</span>
+    </a>
+
+    <a class="guide-card" href="admin.html">
+      <span class="g-num">4</span>
+      <div>
+        <span class="tag"><span class="en">Operator view</span><span class="zh">你的视角</span></span>
+        <h3><span class="en">Operator dashboard</span><span class="zh">运营后台</span></h3>
+        <p><span class="en">The system runs everything; you only approve at 4 gates. The order you just placed shows up under “awaiting payment”.</span><span class="zh">系统跑全部流程，你只在 4 个关口点头。刚才下的单会出现在“待付款”列。</span></p>
+      </div>
+      <span class="g-go">›</span>
+    </a>
+  </div>
+
+  <div class="card guide-tools">
+    <h3 style="font-size:17px"><span class="en">Tools</span><span class="zh">工具</span></h3>
+    <div class="g-actions">
+      <button class="btn btn-ghost btn-sm" id="reset"><span class="en">Reset demo data</span><span class="zh">重置演示数据</span></button>
+      <button class="btn btn-ghost btn-sm" id="share" hidden><span class="en">Share link</span><span class="zh">分享链接</span></button>
+      <button class="btn btn-green btn-sm" id="install" hidden><span class="en">Install as app</span><span class="zh">安装到手机</span></button>
+    </div>
+    <div id="qrWrap" class="qr-wrap">
+      <div id="qr"></div>
+      <div>
+        <b><span class="en">Scan to open on another phone</span><span class="zh">用另一台手机扫码打开</span></b>
+        <p class="small muted" id="qrUrl" style="word-break:break-all;margin:4px 0 0"></p>
+      </div>
+    </div>
+    <div class="note warn" id="localNote" hidden><span class="en">This address only works on this computer, so other phones can't use the QR code. Open this page via the computer's network address instead (e.g. http://192.168.x.x:8765/demo.html), then scan.</span><span class="zh">当前是本机地址，别的手机扫了打不开。请在电脑上改用局域网地址打开本页（如 http://192.168.x.x:8765/demo.html），再扫码。</span></div>
+    <div class="note warn" id="fileNote" hidden><span class="en">You opened this file directly, so there is no link to scan. Open the network address from the computer instead.</span><span class="zh">你是直接双击文件打开的，没有可扫码的地址。请用电脑上启动的局域网地址打开。</span></div>
+    <h3 style="font-size:15px;margin-top:20px"><span class="en">Put it on the home screen</span><span class="zh">放到手机桌面</span></h3>
+    <ul class="small" style="padding-left:18px;color:var(--ink-2);margin:0">
+      <li><span class="en">iPhone (Safari): Share → Add to Home Screen</span><span class="zh">iPhone（Safari）：分享 → 添加到主屏幕</span></li>
+      <li><span class="en">Android (Chrome): ⋮ menu → Add to Home screen / Install app</span><span class="zh">安卓（Chrome）：右上角 ⋮ → 添加到主屏幕 / 安装应用</span></li>
+    </ul>
+    <p class="small muted" style="margin:8px 0 0"><span class="en">Opens full-screen like an app. Avoid opening inside WeChat — use the phone browser.</span><span class="zh">从桌面打开会全屏，像 App 一样。不要在微信里打开，请用手机自带浏览器。</span></p>
+  </div>
+</main>
+
+<script src="assets/common.js"></script>
+<script src="assets/qrcode.js"></script>
+<script>
+  (function () {
+    const $ = s => document.querySelector(s);
+    $('#reset').onclick = () => { localStorage.removeItem('reelmakan-orders'); RM.toast(RM.t('Demo data cleared', '演示数据已清空')); };
+
+    const isLocal = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(location.hostname);
+    if (location.protocol === 'file:') {
+      $('#qrWrap').hidden = true; $('#fileNote').hidden = false;
+    } else if (isLocal) {
+      $('#qrWrap').hidden = true; $('#localNote').hidden = false;
+    } else {
+      const url = location.href.split('#')[0].split('?')[0];
+      const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+      $('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+      $('#qrUrl').textContent = url;
+      if (navigator.share) { $('#share').hidden = false; $('#share').onclick = () => navigator.share({ title: 'ReelMakan 好味短片', url }).catch(() => {}); }
+    }
+
+    let deferred;
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#install').hidden = false; });
+    $('#install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#install').hidden = true; };
+  })();
+</script>
+</body>
+</html>
