@@ -26,6 +26,7 @@
       <a href="index.html">官网</a>
       <a href="order.html">下单页</a>
       <a href="review.html">审片页</a>
+      <a href="library.html">脚本库</a>
     </nav>
   </div>
 </header>
@@ -50,6 +51,26 @@
   <div class="card" style="padding:18px">
     <h3 style="font-size:17px">订单流转</h3>
     <div class="kanban" id="kanban" style="grid-template-columns:repeat(7,minmax(150px,1fr))"></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3 style="font-size:17px">脚本效果 <span class="muted small" style="font-weight:600">视频发布 7 天后自动拉取 TikTok / Instagram 数据，按「业态 × 脚本」统计（示例数据）</span></h3>
+    <div class="loop">
+      <span>客户发布</span><i>→</i><span>拉取播放、3 秒留存、完播率</span><i>→</i><span>按业态 × 脚本统计</span><i>→</i><span>自动换默认开头</span><i>→</i><span>每月更新脚本库</span>
+    </div>
+    <div class="chips chips-scroll" id="fmtTabs" style="margin-top:14px"></div>
+    <div class="table-wrap"><table class="data" id="recipeTable"></table></div>
+  </div>
+
+  <div class="admin-grid">
+    <div class="card">
+      <h3 style="font-size:17px">开头 A/B <span class="muted small" style="font-weight:600">规则：样本 ≥ 30 条且领先 ≥ 5 个点，自动设为默认</span></h3>
+      <div id="hookAB"></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:17px">脚本需求缺口 <span class="muted small" style="font-weight:600">客户提的、脚本库还没有的</span></h3>
+      <div id="gaps"></div>
+    </div>
   </div>
 
   <div class="admin-grid">
@@ -84,6 +105,8 @@
 
 <div class="toast"></div>
 <script src="assets/common.js"></script>
+<script src="assets/recipes-data.js"></script>
+<script src="assets/recipe-engine.js"></script>
 <script src="assets/admin.js"></script>
 </body>
 </html>

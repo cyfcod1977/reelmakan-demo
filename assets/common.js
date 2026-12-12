@@ -23,10 +23,13 @@
     document.body.classList.add('lang-' + lang);
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+    applyPlaceholders();
+    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+  }
+  function applyPlaceholders() {
     document.querySelectorAll('[data-ph-en]').forEach(el => {
       el.placeholder = lang === 'zh' ? el.dataset.phZh : el.dataset.phEn;
     });
-    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
 
   window.RM = {
@@ -43,7 +46,10 @@
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.remove('show'), 2400);
     },
-    money(n) { return 'S$' + Number(n).toLocaleString('en-SG', { maximumFractionDigits: 0 }); }
+    money(n) { return 'S$' + Number(n).toLocaleString('en-SG', { maximumFractionDigits: 0 }); },
+    /* mock phone video from a custom { handle, scenes } object (used by recipe previews) */
+    player(el, video) { buildPlayer(el, video); },
+    applyPlaceholders() { applyPlaceholders(); }
   };
 
   /* ---------- mock vertical videos (pure CSS illustrations) ---------- */
@@ -85,9 +91,10 @@
     ]}
   };
 
-  function buildPlayer(el) {
-    const v = VIDEOS[el.dataset.video];
+  function buildPlayer(el, custom) {
+    const v = custom || VIDEOS[el.dataset.video];
     if (!v) return;
+    if (el._timer) clearInterval(el._timer);
     const dur = Number(el.dataset.dur || 2600);
     const screen = document.createElement('div');
     screen.className = 'screen';
@@ -124,7 +131,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     applyLang(lang);
     document.querySelectorAll('.lang-toggle button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
-    document.querySelectorAll('.phone[data-video]').forEach(buildPlayer);
+    document.querySelectorAll('.phone[data-video]').forEach(el => buildPlayer(el));
     const here = location.pathname.split('/').pop() || 'index.html';
     document.querySelectorAll('.nav-links a').forEach(a => {
       if (a.getAttribute('href') === here) a.classList.add('active');

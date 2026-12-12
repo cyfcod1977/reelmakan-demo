@@ -27,6 +27,7 @@
     <a class="logo" href="index.html"><span class="logo-mark">RM</span>ReelMakan <small>好味短片</small></a>
     <nav class="nav-links">
       <a href="index.html#how"><span class="en">How it works</span><span class="zh">怎么做</span></a>
+      <a href="library.html"><span class="en">Video Recipes</span><span class="zh">脚本库</span></a>
       <a href="index.html#samples"><span class="en">Samples</span><span class="zh">样片</span></a>
       <a href="index.html#pricing"><span class="en">Pricing</span><span class="zh">价格</span></a>
       <a href="index.html#faq">FAQ</a>
@@ -47,7 +48,7 @@
       <div data-step="0"><b>STEP 1</b><span class="en">Package</span><span class="zh">选套餐</span></div>
       <div data-step="1"><b>STEP 2</b><span class="en">Your restaurant</span><span class="zh">餐厅信息</span></div>
       <div data-step="2"><b>STEP 3</b><span class="en">Filming script</span><span class="zh">拍摄脚本</span></div>
-      <div data-step="3"><b>STEP 4</b><span class="en">Upload clips</span><span class="zh">上传素材</span></div>
+      <div data-step="3"><b>STEP 4</b><span id="step4Label"><span class="en">Upload clips</span><span class="zh">上传素材</span></span></div>
       <div data-step="4"><b>STEP 5</b><span class="en">Confirm</span><span class="zh">确认</span></div>
     </div>
 
@@ -57,6 +58,7 @@
         <div class="field">
           <span class="label"><span class="en">Package</span><span class="zh">套餐</span></span>
           <div class="choice-grid">
+            <label class="choice"><input type="radio" name="plan" value="script"><span><b><span class="en">Script only</span><span class="zh">只要脚本</span></b>S$12<em><span class="en">you edit in CapCut</span><span class="zh">自己用 CapCut 剪</span></em></span></label>
             <label class="choice"><input type="radio" name="plan" value="trial"><span><b><span class="en">Trial</span><span class="zh">试单</span></b>S$39<em><span class="en">1 video</span><span class="zh">1 条</span></em></span></label>
             <label class="choice"><input type="radio" name="plan" value="p4"><span><b><span class="en">Starter</span><span class="zh">入门</span></b>S$199/mo<em><span class="en">4 videos</span><span class="zh">4 条</span></em></span></label>
             <label class="choice"><input type="radio" name="plan" value="p8"><span><b><span class="en">Growth</span><span class="zh">成长</span></b>S$349/mo<em><span class="en">8 videos</span><span class="zh">8 条</span></em></span></label>
@@ -64,13 +66,10 @@
           </div>
         </div>
         <div class="field">
-          <span class="label"><span class="en">First video format</span><span class="zh">第一条视频类型</span></span>
-          <div class="choice-grid">
-            <label class="choice"><input type="radio" name="type" value="template"><span><b><span class="en">Shop-visit</span><span class="zh">探店模板</span></b><em><span class="en">Hook → dishes → address</span><span class="zh">钩子 → 菜品 → 地址</span></em></span></label>
-            <label class="choice"><input type="radio" name="type" value="owner"><span><b><span class="en">Owner on camera</span><span class="zh">老板出镜</span></b><em><span class="en">We write your lines</span><span class="zh">台词我们写</span></em></span></label>
-            <label class="choice"><input type="radio" name="type" value="launch"><span><b><span class="en">New menu / promo</span><span class="zh">新品 / 促销</span></b><em><span class="en">Clear offer &amp; deadline</span><span class="zh">优惠和期限</span></em></span></label>
-            <label class="choice"><input type="radio" name="type" value="festive"><span><b><span class="en">Festive / CNY</span><span class="zh">节日 / 新年</span></b><em><span class="en">Bookings before the rush</span><span class="zh">抢先拿预订</span></em></span></label>
-          </div>
+          <span class="label"><span class="en">Which recipe for your first video?</span><span class="zh">第一条视频用哪套脚本？</span></span>
+          <div class="chips chips-scroll" id="pickGoals"></div>
+          <div class="choice-grid recipe-pick" id="recipePick"></div>
+          <div class="hint"><a href="library.html"><span class="en">Browse all recipes with previews →</span><span class="zh">去脚本库看全部和预览 →</span></a></div>
         </div>
         <div class="field">
           <span class="label"><span class="en">Video length</span><span class="zh">视频长度</span></span>
@@ -81,14 +80,14 @@
             <label class="choice"><input type="radio" name="length" value="60"><span><b>60s</b><em>+S$20 / <span class="en">video</span><span class="zh">条</span></em></span></label>
           </div>
         </div>
-        <div class="field">
+        <div class="field" id="extrasField">
           <span class="label"><span class="en">Subtitles &amp; extras</span><span class="zh">字幕和附加项</span></span>
           <div class="choice-grid">
             <label class="choice"><input type="radio" name="subs" value="bi"><span><b>EN + 中文</b><em><span class="en">default</span><span class="zh">默认</span></em></span></label>
             <label class="choice"><input type="radio" name="subs" value="en"><span><b><span class="en">English only</span><span class="zh">仅英文</span></b></span></label>
             <label class="choice"><input type="radio" name="subs" value="zh"><span><b><span class="en">Chinese only</span><span class="zh">仅中文</span></b></span></label>
           </div>
-          <div class="choice-grid" style="margin-top:10px">
+          <div class="choice-grid edit-only" style="margin-top:10px">
             <label class="choice"><input type="checkbox" name="xhs"><span><b><span class="en">+ 小红书 cut</span><span class="zh">+ 小红书版</span></b><em id="xhsHint">+S$15 / <span class="en">video</span><span class="zh">条</span></em></span></label>
             <label class="choice"><input type="checkbox" name="rush"><span><b><span class="en">24h rush</span><span class="zh">24 小时加急</span></b><em id="rushHint">+30%</em></span></label>
           </div>
@@ -123,6 +122,7 @@
           <div class="field"><label for="years"><span class="en">Years in business</span><span class="zh">开店几年</span></label><input id="years" name="years" type="number" min="0" data-ph-en="e.g. 20" data-ph-zh="例：20"></div>
           <div class="field"><label for="promo"><span class="en">Promotion (optional)</span><span class="zh">优惠活动（选填）</span></label><input id="promo" name="promo" type="text" data-ph-en="e.g. 1-for-1 until 31 Jan" data-ph-zh="例：1 月 31 日前买一送一"></div>
         </div>
+        <div class="field"><label for="date"><span class="en">Key date (opening, deadline, moving — optional)</span><span class="zh">日期（开业、截止、搬迁，选填）</span></label><input id="date" name="date" type="text" data-ph-en="e.g. 31 Jan" data-ph-zh="例：1 月 31 日"></div>
         <div class="row-2">
           <div class="field"><label for="owner"><span class="en">Will someone appear on camera?</span><span class="zh">有人出镜吗？</span></label>
             <select id="owner" name="owner">
@@ -156,7 +156,9 @@
             <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()"><span class="en">Print</span><span class="zh">打印</span></button>
           </div>
         </div>
+        <p class="small muted" style="margin:10px 0 0" id="hookNote"></p>
         <div class="script-wrap" id="scriptOut"></div>
+        <div id="scriptExtras" style="margin-top:18px"></div>
         <h3 style="margin-top:26px;font-size:17px"><span class="en">Before you film</span><span class="zh">拍之前看一下</span></h3>
         <ul class="checklist">
           <li><span class="en">Hold the phone vertically (portrait)</span><span class="zh">手机竖着拍</span></li>
@@ -166,11 +168,13 @@
           <li><span class="en">Quiet hour = cleaner sound</span><span class="zh">不忙的时候拍，声音更干净</span></li>
           <li><span class="en">Ask customers before filming their faces</span><span class="zh">拍到客人的脸要先问过</span></li>
         </ul>
-        <div class="note"><span class="en">Demo note: this script is built from templates in your browser. In production an AI model writes it from your answers, and you can ask for changes.</span><span class="zh">演示说明：这份脚本是浏览器里用模板生成的。正式版由 AI 根据你的回答来写，可以要求修改。</span></div>
+        <div class="note"><span class="en">Demo note: this script is built in your browser from the recipe you picked. In production we also check it by hand and you can ask for changes.</span><span class="zh">演示说明：这份脚本是浏览器里按你选的脚本生成的。正式版会再人工检查，也可以要求修改。</span></div>
       </section>
 
       <!-- STEP 4 -->
       <section class="panel" data-panel="3">
+        <div id="scriptOnlyBox" hidden></div>
+        <div id="uploadBox">
         <h3 style="margin-top:0"><span class="en">Upload your clips</span><span class="zh">上传素材</span></h3>
         <p class="muted small"><span class="en">We check each clip as soon as it's added: orientation, length, resolution and brightness. You can also skip this and upload later from the link in your email.</span><span class="zh">每段素材加进来就会马上检查：横竖屏、时长、分辨率、亮度。也可以先跳过，之后从邮件里的链接上传。</span></p>
         <label class="upload" for="files">
@@ -181,6 +185,7 @@
         <div style="margin-top:10px"><button type="button" class="btn btn-ghost btn-sm" id="sampleFiles"><span class="en">No clips handy? Try sample results</span><span class="zh">手边没视频？看示例检查结果</span></button></div>
         <div class="file-list" id="fileList"></div>
         <div class="note warn" id="reshootNote" style="display:none"></div>
+        </div>
       </section>
 
       <!-- STEP 5 -->
@@ -209,6 +214,8 @@
 </div>
 
 <script src="assets/common.js"></script>
+<script src="assets/recipes-data.js"></script>
+<script src="assets/recipe-engine.js"></script>
 <script src="assets/order.js"></script>
 </body>
 </html>

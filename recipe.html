@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Recipe — ReelMakan 好味短片</title>
+<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#e8452c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="好味短片">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+</head>
+<body class="lang-en has-mbar">
+
+<div class="demo-bar">
+  <span class="en"><b>DEMO</b> — the script is generated in your browser; stats are sample data.</span>
+  <span class="zh"><b>演示站</b> —— 脚本在浏览器里生成；数据为示例。</span>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html"><span class="logo-mark">RM</span>ReelMakan <small>好味短片</small></a>
+    <nav class="nav-links">
+      <a href="index.html#how"><span class="en">How it works</span><span class="zh">怎么做</span></a>
+      <a href="library.html" class="active"><span class="en">Video Recipes</span><span class="zh">脚本库</span></a>
+      <a href="index.html#samples"><span class="en">Samples</span><span class="zh">样片</span></a>
+      <a href="index.html#pricing"><span class="en">Pricing</span><span class="zh">价格</span></a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-toggle"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+    <a class="btn btn-primary btn-sm" href="order.html"><span class="en">Order</span><span class="zh">下单</span></a>
+  </div>
+</header>
+
+<div class="container recipe-page" id="recipePage">
+  <p class="crumbs"><a href="library.html"><span class="en">Video Recipes</span><span class="zh">脚本库</span></a> › <a id="crumbGoal" href="library.html"></a></p>
+
+  <div class="recipe-head">
+    <h2 id="rTitle"></h2>
+    <p class="lead" id="rPitch"></p>
+    <div class="r-chips" id="rChips"></div>
+  </div>
+
+  <div class="recipe-layout">
+    <aside class="recipe-side">
+      <div class="phone" id="rPreview"></div>
+      <div class="card r-stats" id="rStats"></div>
+    </aside>
+
+    <main class="recipe-main">
+      <form class="card r-shop" id="shopForm" autocomplete="off" novalidate>
+        <div class="r-shop-head">
+          <h3><span class="en">Try it with your shop</span><span class="zh">填你的店，马上生成</span></h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="useSample"><span class="en">Use sample</span><span class="zh">用示例</span></button>
+        </div>
+        <p class="muted small" style="margin:0 0 12px"><span class="en">The script below updates as you type. Dish names and prices stay exactly as you write them.</span><span class="zh">下面的脚本会边填边更新。菜名和价格完全照你写的。</span></p>
+        <div class="r-fields" id="rFields"></div>
+        <div class="r-opts">
+          <div><span class="label"><span class="en">Length</span><span class="zh">时长</span></span><div class="seg" id="optLength"></div></div>
+          <div id="optOwnerWrap"><span class="label"><span class="en">On camera</span><span class="zh">有人出镜</span></span><div class="seg" id="optOwner"></div></div>
+          <div id="optSpeakWrap"><span class="label"><span class="en">Speaking</span><span class="zh">出镜语言</span></span><div class="seg" id="optSpeak"></div></div>
+          <div><span class="label"><span class="en">Subtitles</span><span class="zh">字幕</span></span><div class="seg" id="optSubs"></div></div>
+        </div>
+      </form>
+
+      <section class="card r-hooks">
+        <h3><span class="en">Pick your first 3 seconds</span><span class="zh">选一个开头（前 3 秒）</span></h3>
+        <p class="muted small" style="margin:0 0 10px"><span class="en">3-second retention = viewers still watching after 3 seconds, across videos that used each hook (sample data). We default to the best one.</span><span class="zh">3 秒留存 = 用过这个开头的视频里，3 秒后还在看的观众比例（示例数据）。默认选数据最好的那个。</span></p>
+        <div id="rHooks"></div>
+      </section>
+
+      <section class="card">
+        <div class="r-script-head">
+          <h3 style="margin:0"><span class="en">Your filming script</span><span class="zh">你的拍摄脚本</span></h3>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()"><span class="en">Print</span><span class="zh">打印</span></button>
+        </div>
+        <p class="muted small" style="margin:4px 0 0"><span class="en">Film the shots in order and hold each one a second longer than shown.</span><span class="zh">按顺序拍，每个镜头比写的多拍一秒。</span></p>
+        <div class="script-wrap" id="rScript"></div>
+      </section>
+
+      <section class="card" id="rExtras"></section>
+
+      <div class="card r-buy">
+        <div>
+          <h3><span class="en">Want us to edit it?</span><span class="zh">要我们帮你剪吗？</span></h3>
+          <p class="muted small" style="margin:0"><span class="en">Film with this script, upload the clips, get the finished video with EN + 中文 subtitles in 48 hours. Or take just the script and edit it yourself in CapCut.</span><span class="zh">照这个脚本拍、上传素材，48 小时拿到中英字幕成片。也可以只要脚本，自己用 CapCut 剪。</span></p>
+        </div>
+        <div class="r-buy-btns">
+          <a class="btn btn-ghost" id="buyScript" href="order.html?plan=script"><span class="en">Script only · S$12</span><span class="zh">只要脚本 · S$12</span></a>
+          <a class="btn btn-primary" id="buyEdit" href="order.html?plan=trial"><span class="en">We edit it · from S$39</span><span class="zh">我们来剪 · S$39 起</span></a>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="m-bar m-cta">
+  <a class="btn btn-ghost" id="mBuyScript" href="order.html?plan=script"><span class="en">Script S$12</span><span class="zh">只要脚本 S$12</span></a>
+  <a class="btn btn-primary" id="mBuyEdit" href="order.html?plan=trial"><span class="en">Use this recipe</span><span class="zh">用这个脚本下单</span></a>
+</div>
+
+<div class="toast"></div>
+<script src="assets/common.js"></script>
+<script src="assets/recipes-data.js"></script>
+<script src="assets/recipe-engine.js"></script>
+<script src="assets/recipe.js"></script>
+</body>
+</html>

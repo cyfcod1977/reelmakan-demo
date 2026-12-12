@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Content calendar 内容日历 — ReelMakan 好味短片</title>
+<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#e8452c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="好味短片">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+</head>
+<body class="lang-en">
+
+<div class="demo-bar">
+  <span class="en"><b>DEMO</b> — what a monthly-plan customer sees. Shop, messages and numbers are examples.</span>
+  <span class="zh"><b>演示站</b> —— 月包客户看到的样子。店铺、消息和数据都是示例。</span>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html"><span class="logo-mark">RM</span>ReelMakan <small>好味短片</small></a>
+    <nav class="nav-links">
+      <a href="index.html#how"><span class="en">How it works</span><span class="zh">怎么做</span></a>
+      <a href="library.html"><span class="en">Video Recipes</span><span class="zh">脚本库</span></a>
+      <a href="index.html#samples"><span class="en">Samples</span><span class="zh">样片</span></a>
+      <a href="index.html#pricing"><span class="en">Pricing</span><span class="zh">价格</span></a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-toggle"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+  </div>
+</header>
+
+<section class="container page-head">
+  <span class="eyebrow"><span class="en">My content calendar · example</span><span class="zh">我的内容日历 · 示例</span></span>
+  <h2><span class="en">Ah Huat Claypot Rice — what to film, and when</span><span class="zh">亚发瓦煲饭：什么时候拍什么</span></h2>
+  <p class="muted"><span class="en">Starter plan · 4 videos a month · every Monday 9am we WhatsApp you this week's recipe. Festivals and paydays are planned in; festivals that don't fit your shop are skipped.</span><span class="zh">入门月包 · 每月 4 条 · 每周一早上 9 点 WhatsApp 告诉你本周拍哪套脚本。节日和发薪日都排进去了，不适合你家店的节日会自动跳过。</span></p>
+</section>
+
+<main class="container cal-main">
+  <div class="card cal-card">
+    <div class="cal-top">
+      <div class="seg" id="monthTabs"></div>
+      <div class="cal-legend">
+        <span><i class="dot dot-ph"></i><span class="en">Public holiday</span><span class="zh">公共假期</span></span>
+        <span><i class="dot dot-ev"></i><span class="en">Festival / payday</span><span class="zh">节日 / 发薪日</span></span>
+        <span><i class="dot dot-post"></i><span class="en">Post</span><span class="zh">发布</span></span>
+        <span><i class="dot dot-film"></i><span class="en">Film</span><span class="zh">拍摄</span></span>
+      </div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <p class="small muted" style="margin:10px 0 0"><span class="en">Public holiday dates: Ministry of Manpower, 2027 list.</span><span class="zh">公共假期日期来自人力部（MOM）公布的 2027 年假期表。</span></p>
+  </div>
+
+  <h3 class="cal-h"><span class="en">This month's plan</span><span class="zh">本月计划</span></h3>
+  <div class="cal-list" id="calList"></div>
+  <div id="calSkipped"></div>
+
+  <div class="cal-two">
+    <section>
+      <h3 class="cal-h"><span class="en">Your weekly WhatsApp</span><span class="zh">每周 WhatsApp 提醒</span></h3>
+      <p class="muted small"><span class="en">No app to open. Reminders, re-shoot requests, review links and last week's results all arrive in one chat.</span><span class="zh">不用另外开 App。提醒、补拍、审片链接、上周效果，都在同一个对话里。</span></p>
+      <div class="wa-phone">
+        <div class="wa-head"><span class="logo-mark" style="width:30px;height:30px;font-size:12px">RM</span><div><b>ReelMakan 好味短片</b><small><span class="en">Business account</span><span class="zh">商家账号</span></small></div></div>
+        <div class="wa-body">
+          <div class="wa-day"><span class="en">Mon 4 Jan</span><span class="zh">1 月 4 日 周一</span></div>
+          <div class="wa-msg in"><span class="en">Morning Ah Huat 👋 This week: <b>Signature dish close-up</b>, about 8 minutes of filming. Upload by Wednesday.</span><span class="zh">早安 Ah Huat 👋 本周拍：<b>招牌菜特写</b>，大约 8 分钟，周三前上传就行。</span><a class="wa-link" href="recipe.html?id=signature"><span class="en">Open my script</span><span class="zh">打开我的脚本</span></a><time>9:00</time></div>
+          <div class="wa-msg out"><span class="en">ok will film 3pm today</span><span class="zh">ok 今天下午 3 点拍</span><time>9:12</time></div>
+          <div class="wa-msg in"><span class="en">Got 5 clips ✓ Clip 3 (top-down claypot) is a bit dark — turn on the light or move near the window and film it again, 5 seconds is enough. The other 4 are good.</span><span class="zh">收到 5 段 ✓ 第 3 段（俯拍瓦煲饭）有点暗，开灯或靠窗再拍一次，5 秒就够。其他 4 段都可以用。</span><time>15:42</time></div>
+          <div class="wa-day"><span class="en">Wed 6 Jan</span><span class="zh">1 月 6 日 周三</span></div>
+          <div class="wa-msg in"><span class="en">Your video is ready 🎬 Tap to review. No reply in 3 days = approved.</span><span class="zh">成片好了 🎬 点这里审片，3 天没回复视为通过。</span><a class="wa-link" href="review.html"><span class="en">Review video</span><span class="zh">审片</span></a><time>10:05</time></div>
+          <div class="wa-msg out"><span class="en">price bigger pls</span><span class="zh">价格字大一点</span><time>10:31</time></div>
+          <div class="wa-msg in"><span class="en">Done ✓ V2 has a bigger price. Caption to copy: “Claypot chicken rice at S$5 — still cooked over charcoal. 📍 Bukit Merah Food Centre #01-12”</span><span class="zh">改好了 ✓ V2 价格字放大了。发布文案复制就能贴：“S$5 的瓦煲鸡饭，还是炭火煮的。📍红山熟食中心 #01-12”</span><time>16:20</time></div>
+          <div class="wa-day"><span class="en">Mon 11 Jan</span><span class="zh">1 月 11 日 周一</span></div>
+          <div class="wa-msg in"><span class="en">Last week: <b>3,240 views</b>, 46% watched to the end (your December average was 44%). Best part: the opening “sells out by 1pm”. This week: <b>CNY reunion dinner bookings</b> — needs to go out before 15 Jan 🧧</span><span class="zh">上周视频：<b>3,240 次播放</b>，46% 的人看到最后（你 12 月平均是 44%）。效果最好的是开头“1 点前就卖光”。本周拍：<b>农历新年团圆饭预订</b>，1 月 15 日前要发出去 🧧</span><a class="wa-link" href="recipe.html?id=cny-booking"><span class="en">Open my script</span><span class="zh">打开我的脚本</span></a><time>9:00</time></div>
+          <div class="wa-quick"><span><span class="en">OK, filming today</span><span class="zh">好，今天拍</span></span><span><span class="en">Busy, remind me Thu</span><span class="zh">没空，周四再提醒</span></span><span><span class="en">Swap recipe</span><span class="zh">换一套脚本</span></span></div>
+        </div>
+      </div>
+      <p class="small muted"><span class="en">Demo: in production these are sent with WhatsApp Business. Messages are examples.</span><span class="zh">演示：正式版通过 WhatsApp Business 发送，消息内容为示例。</span></p>
+    </section>
+
+    <section>
+      <h3 class="cal-h"><span class="en">Monthly report · Dec 2026</span><span class="zh">月度效果简报 · 2026 年 12 月</span></h3>
+      <p class="muted small"><span class="en">Sent on the 1st. Plain numbers, and one thing to change next month.</span><span class="zh">每月 1 号发。只讲几个数字，再告诉你下个月改一件事。</span></p>
+      <div class="card report-card">
+        <div class="rep-kpis">
+          <div><b>4/4</b><span><span class="en">posted on time</span><span class="zh">按时发布</span></span></div>
+          <div><b>12.8k</b><span><span class="en">total views</span><span class="zh">总播放</span></span></div>
+          <div><b>44%</b><span><span class="en">avg. completion</span><span class="zh">平均完播率</span></span></div>
+          <div><b>+214</b><span><span class="en">new followers</span><span class="zh">新增关注</span></span></div>
+        </div>
+        <div class="rep-best">
+          <div class="phone sm" data-video="hero" data-dur="2200"></div>
+          <div>
+            <span class="tag red"><span class="en">Best video</span><span class="zh">最好的一条</span></span>
+            <h4><span class="en">Signature dish close-up</span><span class="zh">招牌菜特写</span></h4>
+            <p class="small"><span class="en">5.1k views · 49% completion · opening “sells out by 1pm”</span><span class="zh">5.1k 播放 · 完播率 49% · 开头“1 点前就卖光”</span></p>
+          </div>
+        </div>
+        <ul class="tips rep-insights">
+          <li><span class="en">Your owner-on-camera video kept 51% of viewers to the end, 8 points more than dish-only videos. <b>Next month: one more owner video.</b></span><span class="zh">老板出镜那条有 51% 的人看到最后，比只拍菜的高 8 个点。<b>下个月：多排一条老板出镜。</b></span></li>
+          <li><span class="en">Thursday 11am posts got 30% more views than Sunday night.</span><span class="zh">周四上午 11 点发的，比周日晚上发的多 30% 播放。</span></li>
+          <li><span class="en">Among zi char and hawker shops using ReelMakan, your completion rate is in the top 30%.</span><span class="zh">在用好味短片的煮炒和小贩店里，你的完播率排在前 30%。</span></li>
+        </ul>
+        <p class="small muted" style="margin:0"><span class="en">Sample data.</span><span class="zh">示例数据。</span></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast"></div>
+<script src="assets/common.js"></script>
+<script src="assets/recipes-data.js"></script>
+<script src="assets/recipe-engine.js"></script>
+<script src="assets/calendar.js"></script>
+</body>
+</html>

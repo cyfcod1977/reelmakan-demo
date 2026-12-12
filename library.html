@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Recipes 脚本库 — ReelMakan 好味短片</title>
+<meta name="description" content="Filming scripts made for Singapore F&B: what to film, what to say, the 3-second hook.">
+<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#e8452c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="好味短片">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+</head>
+<body class="lang-en has-mbar">
+
+<div class="demo-bar">
+  <span class="en"><b>DEMO</b> — 18 sample recipes; completion rates are sample data.</span>
+  <span class="zh"><b>演示站</b> —— 收录 18 套示例脚本，完播率等为示例数据。</span>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html"><span class="logo-mark">RM</span>ReelMakan <small>好味短片</small></a>
+    <nav class="nav-links">
+      <a href="index.html#how"><span class="en">How it works</span><span class="zh">怎么做</span></a>
+      <a href="library.html"><span class="en">Video Recipes</span><span class="zh">脚本库</span></a>
+      <a href="index.html#samples"><span class="en">Samples</span><span class="zh">样片</span></a>
+      <a href="index.html#pricing"><span class="en">Pricing</span><span class="zh">价格</span></a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-toggle"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+    <a class="btn btn-primary btn-sm" href="order.html"><span class="en">Order</span><span class="zh">下单</span></a>
+  </div>
+</header>
+
+<section class="container page-head lib-head">
+  <span class="eyebrow"><span class="en">Video Recipes</span><span class="zh">脚本库 · Video Recipes</span></span>
+  <h2><span class="en">Filming scripts made for F&amp;B. Just follow along.</span><span class="zh">照着拍就行的餐饮拍摄脚本</span></h2>
+  <p class="lead"><span class="en">CapCut templates decide how a video is edited. Our recipes decide what you film before that: which shots, how many seconds, what the boss says, and how the first 3 seconds grab people.</span><span class="zh">CapCut 的模板管拍完怎么剪。我们的脚本管拍之前：拍哪些镜头、拍几秒、老板说什么、前 3 秒怎么抓住人。</span></p>
+  <div class="lib-stats">
+    <div><b id="statCount">18</b><span><span class="en">recipes in this demo</span><span class="zh">套脚本（演示版）</span></span></div>
+    <div><b>8</b><span><span class="en">F&amp;B formats</span><span class="zh">种业态</span></span></div>
+    <div><b>120+</b><span><span class="en">planned for launch</span><span class="zh">套（正式版规划）</span></span></div>
+  </div>
+</section>
+
+<main class="container lib-main">
+  <div class="lib-filters">
+    <div class="chips chips-scroll" id="goalChips" role="tablist"></div>
+    <div class="chips chips-scroll" id="formatChips"></div>
+  </div>
+  <p class="muted small" id="libCount"></p>
+  <div id="libOut"></div>
+  <p class="small muted center" style="margin-top:20px"><span class="en">Completion rate = share of viewers who watch to the end, across videos made with each recipe. Sample data for this demo.</span><span class="zh">完播率 = 看到最后的观众比例，按用这套脚本做过的视频统计。演示用示例数据。</span></p>
+
+  <div class="cta-strip lib-ask">
+    <div>
+      <h2><span class="en">Can't find what you need?</span><span class="zh">没有你想拍的？</span></h2>
+      <p><span class="en">Tell us what you want to film. We write a new recipe within 48 hours, and add it to the library for everyone.</span><span class="zh">告诉我们你想拍什么，48 小时内写一套新脚本，也会加进脚本库。</span></p>
+    </div>
+    <a class="btn" href="#" data-wa><span class="en">Request a recipe</span><span class="zh">提需求</span></a>
+  </div>
+</main>
+
+<div class="m-bar m-cta">
+  <a class="btn btn-ghost" href="#" data-wa>WhatsApp</a>
+  <a class="btn btn-primary" href="order.html?plan=trial"><span class="en">Try 1 video · S$39</span><span class="zh">先试 1 条 · S$39</span></a>
+</div>
+
+<div class="toast"></div>
+<script src="assets/common.js"></script>
+<script src="assets/recipes-data.js"></script>
+<script src="assets/recipe-engine.js"></script>
+<script src="assets/library.js"></script>
+</body>
+</html>
