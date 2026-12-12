@@ -58,8 +58,7 @@
         <div class="field">
           <span class="label"><span class="en">Package</span><span class="zh">套餐</span></span>
           <div class="choice-grid">
-            <label class="choice"><input type="radio" name="plan" value="script"><span><b><span class="en">Script only</span><span class="zh">只要脚本</span></b>S$12<em><span class="en">you edit it yourself</span><span class="zh">自己剪</span></em></span></label>
-            <label class="choice"><input type="radio" name="plan" value="trial"><span><b><span class="en">Trial</span><span class="zh">试单</span></b>S$39<em><span class="en">1 video</span><span class="zh">1 条</span></em></span></label>
+            <label class="choice"><input type="radio" name="plan" value="trial"><span><b><span class="en">Free trial</span><span class="zh">免费试做</span></b>S$0<em><span class="en">1 video · watermarked</span><span class="zh">1 条 · 带水印</span></em></span></label>
             <label class="choice"><input type="radio" name="plan" value="p4"><span><b><span class="en">Starter</span><span class="zh">入门</span></b>S$199/mo<em><span class="en">4 videos</span><span class="zh">4 条</span></em></span></label>
             <label class="choice"><input type="radio" name="plan" value="p8"><span><b><span class="en">Growth</span><span class="zh">成长</span></b>S$349/mo<em><span class="en">8 videos</span><span class="zh">8 条</span></em></span></label>
             <label class="choice"><input type="radio" name="plan" value="p12"><span><b><span class="en">Pro</span><span class="zh">专业</span></b>S$469/mo<em><span class="en">12 videos</span><span class="zh">12 条</span></em></span></label>
@@ -73,6 +72,7 @@
         </div>
         <div class="field">
           <span class="label"><span class="en">Video length</span><span class="zh">视频长度</span></span>
+          <p class="hint trial-only" style="margin:0 0 8px"><span class="en">Free trial: 20 or 30 seconds.</span><span class="zh">免费试做限 20 或 30 秒。</span></p>
           <div class="choice-grid">
             <label class="choice"><input type="radio" name="length" value="20"><span><b>20s</b><em><span class="en">included</span><span class="zh">已含</span></em></span></label>
             <label class="choice"><input type="radio" name="length" value="30"><span><b>30s</b><em><span class="en">included</span><span class="zh">已含</span></em></span></label>
@@ -185,7 +185,6 @@
 
       <!-- STEP 4 -->
       <section class="panel" data-panel="3">
-        <div id="scriptOnlyBox" hidden></div>
         <div id="uploadBox">
         <h3 style="margin-top:0"><span class="en">Upload your clips</span><span class="zh">上传素材</span></h3>
         <p class="muted small"><span class="en">We check each clip as soon as it's added: orientation, length, resolution and brightness. You can also skip this and upload later from the link in your email.</span><span class="zh">每段素材加进来就会马上检查：横竖屏、时长、分辨率、亮度。也可以先跳过，之后从邮件里的链接上传。</span></p>

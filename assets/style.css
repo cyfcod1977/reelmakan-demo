@@ -664,7 +664,10 @@ table.script tr.is-hook { background: #fffaf3; }
 /* order: recipe picker, script-only plan */
 .recipe-pick { margin-top: 4px; }
 .recipe-pick .choice > span b { font-size: 14px; }
-body.plan-script .edit-only { display: none; }
+body.plan-trial .edit-only { display: none; }
+.trial-only { display: none; }
+body.plan-trial .trial-only { display: block; }
+.choice input:disabled + span { opacity: .4; cursor: not-allowed; }
 
 /* home */
 .compare-3 { grid-template-columns: 1fr 1fr 1.15fr; }

@@ -77,12 +77,11 @@
     const s = r.stats;
     $('#rStats').innerHTML = `
       <div class="r-stat"><b>${s.videos}</b><span>${bi('videos made with it', '条视频用过这套脚本')}</span></div>
-      <div class="r-stat"><b>${R.pct(s.completion)}</b><span>${bi('average completion', '平均完播率')}</span></div>
-      <div class="r-stat"><b>${R.k(s.avgViews)}</b><span>${bi('average views', '平均播放')}</span></div>
+      <div class="r-stat"><b>${R.pct(s.firstPass)}</b><span>${bi('approved on the first cut', '第一版就通过')}</span></div>
+      <div class="r-stat"><b>${s.reshoot}</b><span>${bi('clips re-filmed per video', '段补拍 / 条（平均）')}</span></div>
       <p class="small muted" style="margin:8px 0 0">${bi('Sample data for this demo.', '演示用示例数据。')}</p>`;
     RM.player($('#rPreview'), R.previewVideo(r));
     const qs = `recipe=${encodeURIComponent(r.id)}`;
-    $('#buyScript').href = $('#mBuyScript').href = `order.html?plan=script&${qs}`;
     $('#buyEdit').href = $('#mBuyEdit').href = `order.html?plan=trial&${qs}`;
   }
 
@@ -112,11 +111,11 @@
     const d = R.shop(shop);
     const best = r.stats.bestHook;
     $('#rHooks').innerHTML = r.hooks.map((h, i) => {
-      const ret = r.stats.hookRetention[i];
+      const share = r.stats.hookPick[i];
       return `<label class="hook-opt ${opt.hookIndex === i ? 'on' : ''}">
         <input type="radio" name="hook" value="${i}" ${opt.hookIndex === i ? 'checked' : ''}>
-        <span class="hook-txt">${bi(R.fill(h.en, d, 'en'), R.fill(h.zh, d, 'zh'))}${i === best ? ` <span class="pill green">★ ${bi('best so far', '数据最好')}</span>` : ''}</span>
-        <span class="hook-data"><span class="hook-bar"><i style="width:${Math.round(ret * 100)}%"></i></span><b>${R.pct(ret)}</b></span>
+        <span class="hook-txt">${bi(R.fill(h.en, d, 'en'), R.fill(h.zh, d, 'zh'))}${i === best ? ` <span class="pill green">${bi('most chosen', '选得最多')}</span>` : ''}</span>
+        <span class="hook-data"><span class="hook-bar"><i style="width:${Math.round(share * 100)}%"></i></span><b>${R.pct(share)}</b></span>
       </label>`;
     }).join('');
   }

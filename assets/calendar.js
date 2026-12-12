@@ -22,7 +22,7 @@
   const PLAN = [
     ['2027-01-06', '2027-01-04', 'signature', 'First week of the year: keep the weekly rhythm going.', '新年第一周：先把每周更新的节奏保持住。'],
     ['2027-01-12', '2027-01-10', 'cny-booking', 'Reunion-dinner tables fill up in January — post before 15 Jan.', '团圆饭 1 月就订满了，1 月 15 日前要发。'],
-    ['2027-01-20', '2027-01-18', 'owner-years', 'Your owner video kept 51% to the end last month — do another.', '上个月老板出镜那条完播率 51%，再拍一条。'],
+    ['2027-01-20', '2027-01-18', 'owner-years', 'One owner video a month, so people get to know the face behind the food.', '每月一条老板出镜，让客人认得你。'],
     ['2027-01-28', '2027-01-26', 'menu-tour', 'Day before payday: people are deciding where to eat.', '发薪日前一天，大家在想去哪里吃。'],
     ['2027-02-03', '2027-02-01', 'sellout', 'Last week before CNY: limited portions, sells out early.', '年前最后一周：限量供应，早卖完。'],
     ['2027-02-10', '2027-02-09', 'customer-voice', 'Back after CNY: film regulars taking their first bite.', '过年后开档：拍熟客回来吃第一口。'],

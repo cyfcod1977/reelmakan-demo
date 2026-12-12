@@ -17,7 +17,7 @@
 </head>
 <body class="lang-zh admin-body" data-force-lang="zh">
 
-<div class="demo-bar"><b>演示站</b> —— 运营后台，只有你能看到。数据为示例；在下单页提交的订单会出现在「待付款」列。</div>
+<div class="demo-bar"><b>演示站</b> —— 运营后台，只有你能看到。数据为示例；在下单页提交的月包订单会出现在「待付款」列，免费试做直接进「等素材」。</div>
 
 <header class="site-header">
   <div class="container nav" style="width:min(1400px,96vw)">
@@ -42,7 +42,7 @@
 
   <div class="kpis">
     <div class="kpi"><span>本月收入</span><b>S$2,846</b><span class="small ok">↑ 比上月多 38%</span></div>
-    <div class="kpi"><span>进行中订单</span><b id="kpiActive">9</b><span class="small">月包客户 6 个</span></div>
+    <div class="kpi"><span>进行中订单</span><b id="kpiActive">9</b><span class="small">月包客户 7 个 · 试做 → 月包 33%</span></div>
     <div class="kpi"><span>待你把关</span><b id="kpiQa" style="color:var(--chili)">3</b><span class="small">平均每条 2 分钟</span></div>
     <div class="kpi"><span>一次通过率（近 20 条）</span><b id="kpiPass">85%</b><span class="small">≥90% 才改为抽检</span></div>
     <div class="kpi"><span>每条 AI + 渲染成本</span><b>¥4.1</b><span class="small">外包剪辑约 ¥110–200/条</span></div>
@@ -54,17 +54,18 @@
   </div>
 
   <div class="card" style="margin-top:18px">
-    <h3 style="font-size:17px">脚本效果 <span class="muted small" style="font-weight:600">视频发布 7 天后自动拉取 TikTok / Instagram 数据，按「业态 × 脚本」统计（示例数据）</span></h3>
+    <h3 style="font-size:17px">脚本使用情况 <span class="muted small" style="font-weight:600">只用我们自己流程里的数据，按「业态 × 脚本」统计（示例数据）</span></h3>
     <div class="loop">
-      <span>客户发布</span><i>→</i><span>拉取播放、3 秒留存、完播率</span><i>→</i><span>按业态 × 脚本统计</span><i>→</i><span>自动换默认开头</span><i>→</i><span>每月更新脚本库</span>
+      <span>客户选脚本、选开头</span><i>→</i><span>素材验收（补拍几段）</span><i>→</i><span>审片（改几轮、是否一次通过）</span><i>→</i><span>按业态 × 脚本统计</span><i>→</i><span>每月修订脚本</span>
     </div>
+    <p class="small muted" style="margin:8px 0 0">不接入平台播放数据：3 秒留存平台接口拿不到；观看时长、完播率需要客户开企业号并授权，属于远期可选。客户自愿发来的后台截图由人工查看。</p>
     <div class="chips chips-scroll" id="fmtTabs" style="margin-top:14px"></div>
     <div class="table-wrap"><table class="data" id="recipeTable"></table></div>
   </div>
 
   <div class="admin-grid">
     <div class="card">
-      <h3 style="font-size:17px">开头 A/B <span class="muted small" style="font-weight:600">规则：样本 ≥ 30 条且领先 ≥ 5 个点，自动设为默认</span></h3>
+      <h3 style="font-size:17px">开头选择 <span class="muted small" style="font-weight:600">客户选得最多的开头作为默认，可手动改</span></h3>
       <div id="hookAB"></div>
     </div>
     <div class="card">

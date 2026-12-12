@@ -101,8 +101,9 @@
       </table>`;
   }
 
-  /** Everything around the script: cover, caption, hashtags, timing, pitfalls, editing tips. */
-  function extrasHTML(recipe, d, opts = {}) {
+  /** Everything around the script: cover, caption, hashtags, timing, pitfalls.
+      (recipe.editTips are internal notes for our editors and are not shown on the site.) */
+  function extrasHTML(recipe, d) {
     const s = shop(d);
     const list = arr => `<ul class="tips">${arr.map(x => `<li>${bi(esc(x.en), esc(x.zh))}</li>`).join('')}</ul>`;
     const cap = fillBi(recipe.caption, s);
@@ -114,7 +115,6 @@
           <p class="caption-text" data-copy-src>${bi(cap.en, cap.zh)}<br><span class="muted">${tags}</span></p></div>
         <div class="ex"><h4>${bi('When to post', '什么时候发')}</h4><p>${bi(esc(recipe.when.en), esc(recipe.when.zh))}</p></div>
         <div class="ex"><h4>${bi('Avoid these', '避坑')}</h4>${list(recipe.pitfalls)}</div>
-        ${opts.tips === false ? '' : `<div class="ex ex-edit"><h4>${bi('If you edit it yourself', '如果你自己剪')}</h4>${list(recipe.editTips)}</div>`}
       </div>`;
   }
 
@@ -151,7 +151,7 @@
       <h3>${bi(esc(r.title.en), esc(r.title.zh))}</h3>
       <p>${bi(esc(r.pitch.en), esc(r.pitch.zh))}</p>
       <div class="rcard-meta"><span>${bi(`Film in ${r.filmMin} min`, `拍 ${r.filmMin} 分钟`)}</span><span>${own}</span>${cuisineHTML(r)}</div>
-      <div class="rcard-stats"><span><b>${pct(r.stats.completion)}</b>${bi('avg. completion', '平均完播率')}</span><span><b>${r.stats.videos}</b>${bi('videos made', '已用条数')}</span></div>
+      <div class="rcard-stats"><span><b>${r.stats.videos}</b>${bi('videos made', '已用条数')}</span><span><b>${pct(r.stats.firstPass)}</b>${bi('approved first cut', '一次通过')}</span></div>
     </a>`;
   }
 

@@ -1,7 +1,11 @@
 /* ReelMakan demo — Video Recipes (餐饮拍摄脚本库). Schema: docs/spec.md §3.4
    Placeholders filled by recipe-engine.js: {name} {dish} {price} {dish2} {price2} {dish3} {price3}
    {addr} {area} {hours} {years} {selling} {promo} {date}
-   stats are demo numbers, labelled as sample data in the UI. */
+   stats are demo numbers from OUR OWN workflow only (labelled as sample data in the UI):
+   videos made, firstPass = share approved on the first cut, reshoot = avg clips re-filmed,
+   revisions = avg revision rounds, hookPick = share of shops choosing each opening (bestHook = most chosen).
+   No platform analytics (views, completion, 3-second retention) — see docs/spec.md §7.
+   editTips are internal editing notes for our editors / AI edit, not shown on the site. */
 window.RM_RECIPES = {
   goals: {
     daily: { en: 'Everyday', zh: '日常', desc: { en: 'Weekly posts that keep you in the feed', zh: '每周都能发，让客人一直刷到你' } },
@@ -70,7 +74,7 @@ window.RM_RECIPES = {
         { en: "Don't film under purple or dim lights — food looks grey.", zh: '别在紫光或昏暗的灯下拍，菜会发灰。' },
         { en: 'Wipe the counter before the top-down shot.', zh: '俯拍前先把台面擦干净。' }
       ],
-      stats: { videos: 128, completion: 0.43, avgViews: 3600, bestHook: 0, hookRetention: [0.62, 0.55, 0.47] }
+      stats: { videos: 128, firstPass: 0.86, reshoot: 0.6, revisions: 0.5, bestHook: 0, hookPick: [0.53, 0.34, 0.13] }
     },
 
     {
@@ -113,7 +117,7 @@ window.RM_RECIPES = {
         { en: "Don't read from a paper — say it in your own words, short is fine.", zh: '别照着纸念，用自己的话说，短一点没关系。' },
         { en: 'Film when the stall is quiet so the voice is clear.', zh: '不忙的时候拍，声音才清楚。' }
       ],
-      stats: { videos: 74, completion: 0.51, avgViews: 6200, bestHook: 0, hookRetention: [0.68, 0.59, 0.52] }
+      stats: { videos: 74, firstPass: 0.9, reshoot: 0.4, revisions: 0.4, bestHook: 0, hookPick: [0.55, 0.32, 0.13] }
     },
 
     {
@@ -158,7 +162,7 @@ window.RM_RECIPES = {
         { en: 'Post by mid-January — after that most families have booked.', zh: '1 月中前发，之后大部分家庭都订好了。' },
         { en: 'Say clearly whether the set price includes GST and service charge.', zh: '写清楚套餐价含不含消费税和服务费。' }
       ],
-      stats: { videos: 39, completion: 0.38, avgViews: 5400, bestHook: 2, hookRetention: [0.52, 0.49, 0.58] }
+      stats: { videos: 39, firstPass: 0.83, reshoot: 0.8, revisions: 0.6, bestHook: 2, hookPick: [0.3, 0.19, 0.51] }
     },
 
     {
@@ -203,7 +207,7 @@ window.RM_RECIPES = {
         { en: 'Only give a number if it is true every day — regulars will notice.', zh: '数量只说真实的，熟客会记得。' },
         { en: "Post in the morning, not after you've already sold out.", zh: '早上发，别等卖完了才发。' }
       ],
-      stats: { videos: 52, completion: 0.47, avgViews: 4800, bestHook: 1, hookRetention: [0.58, 0.63, 0.54] }
+      stats: { videos: 52, firstPass: 0.88, reshoot: 0.5, revisions: 0.4, bestHook: 1, hookPick: [0.32, 0.5, 0.18] }
     },
 
     {
@@ -249,7 +253,7 @@ window.RM_RECIPES = {
         { en: 'Switch off the radio and film when the kitchen is quieter, so the sizzle is clear.', zh: '关掉收音机，挑厨房比较安静的时候拍，滋滋声才清楚。' },
         { en: 'Keep the phone away from oil — use a stand, not your hand next to the wok.', zh: '手机离油远一点，用支架，别用手拿着靠近锅。' }
       ],
-      stats: { videos: 96, completion: 0.55, avgViews: 7400, bestHook: 1, hookRetention: [0.61, 0.69, 0.57] }
+      stats: { videos: 96, firstPass: 0.92, reshoot: 0.2, revisions: 0.3, bestHook: 1, hookPick: [0.29, 0.55, 0.16] }
     },
 
     {
@@ -294,7 +298,7 @@ window.RM_RECIPES = {
         { en: 'Double-check every price on screen — viewers screenshot them.', zh: '画面上的价格每个都要核对，客人会截图。' },
         { en: "Don't show more than 3–4 dishes, or it stops being quick.", zh: '最多 3–4 道，太多就不「快」了。' }
       ],
-      stats: { videos: 61, completion: 0.41, avgViews: 3900, bestHook: 2, hookRetention: [0.51, 0.47, 0.56] }
+      stats: { videos: 61, firstPass: 0.85, reshoot: 0.7, revisions: 0.5, bestHook: 2, hookPick: [0.32, 0.18, 0.5] }
     },
 
     {
@@ -342,7 +346,7 @@ window.RM_RECIPES = {
         { en: 'Be respectful of those fasting — avoid close-ups of people eating in daytime shots.', zh: '尊重斋戒的人，白天的镜头避免拍人吃东西的特写。' },
         { en: 'State the last order date and collection days clearly.', zh: '写清楚最后预订日和取货日期。' }
       ],
-      stats: { videos: 23, completion: 0.44, avgViews: 4600, bestHook: 0, hookRetention: [0.60, 0.56, 0.53] }
+      stats: { videos: 23, firstPass: 0.86, reshoot: 0.6, revisions: 0.5, bestHook: 0, hookPick: [0.48, 0.32, 0.2] }
     },
 
     {
@@ -388,7 +392,7 @@ window.RM_RECIPES = {
         { en: 'Never leave a lit diya unattended near the phone or the packaging.', zh: '点着的油灯身边要有人，别放在手机或包装旁边。' },
         { en: 'State collection dates and whether you deliver.', zh: '写清楚取货日期，以及有没有送货。' }
       ],
-      stats: { videos: 18, completion: 0.40, avgViews: 3700, bestHook: 2, hookRetention: [0.54, 0.50, 0.57] }
+      stats: { videos: 18, firstPass: 0.84, reshoot: 0.7, revisions: 0.6, bestHook: 2, hookPick: [0.35, 0.19, 0.46] }
     },
 
     {
@@ -434,7 +438,7 @@ window.RM_RECIPES = {
         { en: 'Wipe the knife between cuts so the filling looks clean.', zh: '每切一刀擦一次刀，馅料切面才干净。' },
         { en: 'State clearly how many pieces per box and the collection dates.', zh: '写清楚每盒几粒、什么时候取货。' }
       ],
-      stats: { videos: 34, completion: 0.42, avgViews: 4100, bestHook: 1, hookRetention: [0.50, 0.59, 0.55] }
+      stats: { videos: 34, firstPass: 0.85, reshoot: 0.6, revisions: 0.5, bestHook: 1, hookPick: [0.17, 0.49, 0.34] }
     },
 
     {
@@ -479,7 +483,7 @@ window.RM_RECIPES = {
         { en: 'Give the promo clear limits (first 100 customers, opening day only).', zh: '优惠要写清楚限制（前 100 位、只限开业当天）。' },
         { en: 'Film after the renovation mess is cleared — a messy shop looks unready.', zh: '装修垃圾清干净再拍，乱糟糟像还没准备好。' }
       ],
-      stats: { videos: 47, completion: 0.46, avgViews: 5800, bestHook: 0, hookRetention: [0.64, 0.57, 0.60] }
+      stats: { videos: 47, firstPass: 0.87, reshoot: 0.5, revisions: 0.5, bestHook: 0, hookPick: [0.48, 0.2, 0.32] }
     },
 
     {
@@ -524,7 +528,7 @@ window.RM_RECIPES = {
         { en: 'Pin this video on your profile until a month after the move.', zh: '搬迁后一个月内都把这条视频置顶。' },
         { en: 'Put up a printed notice with the new address at the old stall too.', zh: '旧摊位也要贴一张写着新地址的告示。' }
       ],
-      stats: { videos: 21, completion: 0.49, avgViews: 4300, bestHook: 1, hookRetention: [0.57, 0.62, 0.52] }
+      stats: { videos: 21, firstPass: 0.89, reshoot: 0.4, revisions: 0.4, bestHook: 1, hookPick: [0.33, 0.5, 0.17] }
     },
 
     {
@@ -570,7 +574,7 @@ window.RM_RECIPES = {
         { en: "Don't quote cost figures you can't back up.", zh: '没有把握的成本数字不要讲。' },
         { en: 'Reply to comments politely, even the unhappy ones.', zh: '有不满的留言也要礼貌回复。' }
       ],
-      stats: { videos: 16, completion: 0.53, avgViews: 5100, bestHook: 0, hookRetention: [0.66, 0.58, 0.49] }
+      stats: { videos: 16, firstPass: 0.91, reshoot: 0.3, revisions: 0.4, bestHook: 0, hookPick: [0.54, 0.34, 0.12] }
     },
 
     {
@@ -616,7 +620,7 @@ window.RM_RECIPES = {
         { en: 'Ask every staff member before showing their face.', zh: '拍到员工的脸之前，先问过每一个人。' },
         { en: 'Keep it fair: no age, race or gender requirements in the ad.', zh: '遵守公平雇佣：广告里不写年龄、种族、性别要求。' }
       ],
-      stats: { videos: 29, completion: 0.36, avgViews: 2600, bestHook: 1, hookRetention: [0.48, 0.55, 0.44] }
+      stats: { videos: 29, firstPass: 0.82, reshoot: 0.8, revisions: 0.6, bestHook: 1, hookPick: [0.3, 0.53, 0.17] }
     },
 
     {
@@ -661,7 +665,7 @@ window.RM_RECIPES = {
         { en: "Let the parent speak Hokkien, Teochew or Cantonese if that's natural — we add subtitles.", zh: '父母辈习惯讲福建话、潮州话或广东话就用方言讲，我们加字幕。' },
         { en: 'Ask family members before using old photos of them.', zh: '用家人的老照片前，先问过他们。' }
       ],
-      stats: { videos: 19, completion: 0.57, avgViews: 8600, bestHook: 1, hookRetention: [0.63, 0.71, 0.60] }
+      stats: { videos: 19, firstPass: 0.93, reshoot: 0.2, revisions: 0.3, bestHook: 1, hookPick: [0.28, 0.55, 0.17] }
     },
 
     {
@@ -706,7 +710,7 @@ window.RM_RECIPES = {
         { en: "Film your own framed clipping; don't repost the publisher's photos or videos.", zh: '拍你自己挂着的剪报就好，别直接转载媒体的照片或视频。' },
         { en: "Cover or blur other shops' names if they appear in the clipping.", zh: '剪报里出现别家店名，要遮住或打码。' }
       ],
-      stats: { videos: 26, completion: 0.45, avgViews: 5600, bestHook: 0, hookRetention: [0.59, 0.54, 0.50] }
+      stats: { videos: 26, firstPass: 0.87, reshoot: 0.5, revisions: 0.5, bestHook: 0, hookPick: [0.5, 0.32, 0.18] }
     },
 
     {
@@ -752,7 +756,7 @@ window.RM_RECIPES = {
         { en: "Don't script or pay for reviews — viewers can tell, and it's misleading.", zh: '不要给客人写台词或付钱买好评，观众看得出来，也算误导。' },
         { en: "Don't film children without a parent's consent.", zh: '没有家长同意，不要拍小孩。' }
       ],
-      stats: { videos: 44, completion: 0.50, avgViews: 6900, bestHook: 1, hookRetention: [0.55, 0.66, 0.58] }
+      stats: { videos: 44, firstPass: 0.9, reshoot: 0.4, revisions: 0.4, bestHook: 1, hookPick: [0.17, 0.55, 0.28] }
     },
 
     {
@@ -796,7 +800,7 @@ window.RM_RECIPES = {
         { en: "Don't say you're an official partner or use the apps' logos as if they sponsor you.", zh: '别说自己是平台官方合作伙伴，也别把平台标志用得像赞助一样。' },
         { en: 'Make sure the price in the video matches the app price (app prices are often higher).', zh: '视频里的价格要和平台上的一致（平台价常常比店里贵）。' }
       ],
-      stats: { videos: 58, completion: 0.39, avgViews: 3100, bestHook: 2, hookRetention: [0.49, 0.52, 0.57] }
+      stats: { videos: 58, firstPass: 0.83, reshoot: 0.7, revisions: 0.6, bestHook: 2, hookPick: [0.19, 0.31, 0.5] }
     },
 
     {
@@ -842,7 +846,7 @@ window.RM_RECIPES = {
         { en: 'Write the offer terms clearly (dine-in only? one per customer?).', zh: '优惠条件写清楚（只限堂食？每人限一份？）。' },
         { en: 'Make sure every staff member knows the offer before the video goes up.', zh: '视频发出前，确保每个员工都知道这个优惠。' }
       ],
-      stats: { videos: 67, completion: 0.44, avgViews: 4700, bestHook: 1, hookRetention: [0.56, 0.61, 0.53] }
+      stats: { videos: 67, firstPass: 0.86, reshoot: 0.6, revisions: 0.5, bestHook: 1, hookPick: [0.31, 0.5, 0.19] }
     }
   ]
 };

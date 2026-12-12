@@ -7,8 +7,8 @@
   const R = RM.recipes;
 
   const PLANS = {
-    script: { en: 'Script only', zh: '只要脚本', price: 12, videos: 1, monthly: false, xhsFree: 0, scriptOnly: true },
-    trial: { en: 'Trial', zh: '试单', price: 39, videos: 1, monthly: false, xhsFree: 0 },
+    // free trial: one watermarked video per shop; the clean version comes with any monthly plan
+    trial: { en: 'Free trial', zh: '免费试做', price: 0, videos: 1, monthly: false, xhsFree: 0, free: true },
     p4: { en: 'Starter', zh: '入门', price: 199, videos: 4, monthly: true, xhsFree: 0 },
     p8: { en: 'Growth', zh: '成长', price: 349, videos: 8, monthly: true, xhsFree: 1 },
     p12: { en: 'Pro', zh: '专业', price: 469, videos: 12, monthly: true, xhsFree: 12, rushFree: true }
@@ -115,7 +115,7 @@
   /* ---------- pricing ---------- */
   function quote(d) {
     const p = PLANS[d.plan];
-    if (p.scriptOnly) return { lines: [{ label: bi('Script only · 1 recipe', '只要脚本 · 1 套'), amt: p.price }], total: p.price, monthly: false };
+    if (p.free) return { lines: [{ label: bi('Free trial · 1 video (watermarked)', '免费试做 · 1 条（带水印）'), amt: 0 }], total: 0, monthly: false, free: true };
     const n = p.videos;
     const lines = [{ label: bi(`${p.en} · ${n} video${n > 1 ? 's' : ''}`, `${p.zh} · ${n} 条`), amt: p.price }];
     const lf = LEN_FEE[d.length] || 0;
@@ -135,24 +135,25 @@
     const qt = quote(d);
     const p = PLANS[d.plan];
     const r = recipe();
-    document.body.classList.toggle('plan-script', !!p.scriptOnly);
-    $('#step4Label').innerHTML = p.scriptOnly ? bi('Editing tips', '剪辑提示') : bi('Upload clips', '上传素材');
+    document.body.classList.toggle('plan-trial', !!p.free);
+    // free trial is limited to 20/30s
+    ['40', '60'].forEach(v => { const el = form.querySelector(`input[name="length"][value="${v}"]`); el.disabled = !!p.free; if (p.free && el.checked) setRadio('length', '30'); });
     $('#xhsHint').innerHTML = p.xhsFree >= p.videos ? bi('included', '已含') : p.xhsFree ? bi(`${p.xhsFree} included, then +S$15`, `含 ${p.xhsFree} 条，其余 +S$15`) : '+S$15 / ' + bi('video', '条');
     $('#rushHint').innerHTML = p.rushFree ? bi('included in Pro', '专业版已含') : '+30%';
     $('#summary').innerHTML = `
       <h3>${bi('Order summary', '订单摘要')}</h3>
       <div class="sum-row"><span>${bi('Restaurant', '餐厅')}</span><span>${esc(d.name) || '—'}</span></div>
-      <div class="sum-row"><span>${p.scriptOnly ? bi('Recipe', '脚本') : bi('First video', '第一条')}</span><span>${bi(esc(r.title.en), esc(r.title.zh))}</span></div>
+      <div class="sum-row"><span>${bi('First video', '第一条')}</span><span>${bi(esc(r.title.en), esc(r.title.zh))}</span></div>
       <div class="sum-row"><span>${bi('Length', '长度')}</span><span>${d.length}s</span></div>
       <div class="sum-row"><span>${bi('Subtitles', '字幕')}</span><span>${{ bi: 'EN + 中文', en: 'EN', zh: '中文' }[d.subs]}</span></div>
       <div style="margin-top:14px"></div>
       ${qt.lines.map(l => `<div class="sum-row"><span>${l.label}</span><span>${RM.money(l.amt)}</span></div>`).join('')}
-      <div class="sum-total"><span>${qt.monthly ? bi('Per month', '每月') : bi('Total', '合计')}</span><b>${RM.money(qt.total)}</b></div>
-      <div class="note">${p.scriptOnly
-        ? bi('You get the script, hook options, caption and editing tips. Upgrade to an edited video later — the S$12 counts towards your trial.', '你会拿到脚本、开头备选、文案和剪辑提示。之后想让我们剪，S$12 可抵扣试单。')
+      <div class="sum-total"><span>${qt.monthly ? bi('Per month', '每月') : bi('Total', '合计')}</span><b>${qt.free ? bi('Free', '免费') : RM.money(qt.total)}</b></div>
+      <div class="note">${p.free
+        ? bi('Free, no payment needed. The finished video carries a small “ReelMakan · trial” watermark; choose any monthly plan and we send it without. One free trial per shop.', '免费，不用付款。成片带「好味短片 · 试做」小水印；订任意月包，这条会发无水印版。每家店限试做 1 次。')
         : bi('You pay only after we confirm your order. Script + footage check are free.', '确认订单后才付款。拍摄脚本和素材检查免费。')}</div>
       <p class="small muted" style="margin:10px 0 0">${bi('Demo prices.', '示例价格。')}</p>`;
-    $('#mTotal').innerHTML = `<b>${RM.money(qt.total)}</b><small>${qt.monthly ? bi('/mo', '/月') + ' · ' : ''}${bi('details', '明细')} ▴</small>`;
+    $('#mTotal').innerHTML = `<b>${qt.free ? bi('Free', '免费') : RM.money(qt.total)}</b><small>${qt.monthly ? bi('/mo', '/月') + ' · ' : ''}${bi('details', '明细')} ▴</small>`;
   }
   const sheet = open => document.body.classList.toggle('sheet-open', open);
   $('#mTotal').addEventListener('click', () => sheet(!document.body.classList.contains('sheet-open')));
@@ -165,21 +166,12 @@
     const shop = shopOf(d);
     const built = R.build(r, shop, { hookIndex: hookVariant, length: Number(d.length), ownerOn: d.owner === 'yes' });
     $('#scriptOut').innerHTML = R.scriptHTML(r, built, { speak: d.speak || 'en', subs: d.subs });
-    $('#scriptExtras').innerHTML = R.extrasHTML(r, shop, { tips: !!plan().scriptOnly });
+    $('#scriptExtras').innerHTML = R.extrasHTML(r, shop);
     const best = r.stats.bestHook || 0;
     const i = hookVariant % r.hooks.length;
     $('#hookNote').innerHTML = i === best
-      ? `★ ${bi(`This opening has the best 3-second retention for this recipe so far (${R.pct(r.stats.hookRetention[best])}, sample data).`, `这个开头是这套脚本目前 3 秒留存最好的（${R.pct(r.stats.hookRetention[best])}，示例数据）。`)}`
-      : bi(`Alternative opening · 3-second retention ${R.pct(r.stats.hookRetention[i])} (sample data).`, `备选开头 · 3 秒留存 ${R.pct(r.stats.hookRetention[i])}（示例数据）。`);
-  }
-
-  function renderScriptOnly() {
-    const r = recipe();
-    $('#scriptOnlyBox').innerHTML = `
-      <h3 style="margin-top:0">${bi('No upload needed', '不用上传素材')}</h3>
-      <p class="muted small">${bi('With Script only you film and edit yourself. Here is everything you need to edit it. We also send it to your WhatsApp.', '只要脚本的话，你自己拍、自己剪。下面是剪辑需要的全部内容，也会发到你的 WhatsApp。')}</p>
-      ${R.extrasHTML(r, shopOf(data()), { tips: true })}
-      <div class="note">${bi('Stuck while editing? Send us your clips and we finish it — your S$12 counts towards the S$39 trial.', '剪不下去？把素材发给我们来剪，已付的 S$12 可以抵扣 S$39 试单。')}</div>`;
+      ? bi(`Opening: the one most shops pick for this recipe (${R.pct(r.stats.hookPick[best])}, sample data). Tap “Another hook” to try others.`, `开头：用这套脚本的店里选得最多的那个（${R.pct(r.stats.hookPick[best])}，示例数据）。点“换个开头”看其他的。`)
+      : bi(`Alternative opening · chosen by ${R.pct(r.stats.hookPick[i])} of shops (sample data).`, `备选开头 · ${R.pct(r.stats.hookPick[i])} 的店选这个（示例数据）。`);
   }
 
   /* ---------- clip checks (real, in-browser) ---------- */
@@ -220,7 +212,7 @@
 
   function nextLabel(n) {
     if (n === 4) return bi('Submit order', '提交订单');
-    if (n === 3 && !plan().scriptOnly) return clipResults.length ? bi('Continue', '下一步') : bi('Skip — upload later', '跳过，稍后上传');
+    if (n === 3) return clipResults.length ? bi('Continue', '下一步') : bi('Skip — upload later', '跳过，稍后上传');
     return bi('Continue', '下一步');
   }
 
@@ -275,8 +267,8 @@
       <div class="sum-row"><span>${bi('Recipe', '脚本')}</span><span>${bi(esc(r.title.en), esc(r.title.zh))}</span></div>
       <div class="sum-row"><span>${bi('Dishes (exactly as shown in video)', '菜品（视频里就这样显示）')}</span><span>${d.dishes.map(x => esc(x.name) + (x.price ? ' ' + esc(x.price) : '')).join('<br>')}</span></div>
       <div class="sum-row"><span>${bi('Contact', '联系方式')}</span><span>${esc(d.contact)} · ${esc(d.phone)}</span></div>
-      <div class="sum-row"><span>${bi('Clips checked', '已检查素材')}</span><span>${p.scriptOnly ? bi('Not needed (script only)', '不需要（只要脚本）') : clipResults.length ? `${pass}/${clipResults.length} ${bi('passed', '通过')}` : bi('Upload later', '稍后上传')}</span></div>
-      <div class="sum-row"><span>${qt.monthly ? bi('Monthly price', '月费') : bi('Price', '价格')}</span><span>${RM.money(qt.total)}</span></div>`;
+      <div class="sum-row"><span>${bi('Clips checked', '已检查素材')}</span><span>${clipResults.length ? `${pass}/${clipResults.length} ${bi('passed', '通过')}` : bi('Upload later', '稍后上传')}</span></div>
+      <div class="sum-row"><span>${qt.monthly ? bi('Monthly price', '月费') : bi('Price', '价格')}</span><span>${qt.free ? bi('Free (watermarked)', '免费（带水印）') : RM.money(qt.total)}</span></div>`;
   }
 
   function submit() {
@@ -287,13 +279,13 @@
     const orders = JSON.parse(localStorage.getItem('reelmakan-orders') || '[]');
     orders.unshift({ no, name: d.name, plan: d.plan, type: d.recipe, format: d.format, cuisine: d.cuisine, length: d.length, total: qt.total, clips: clipResults.length, at: Date.now() });
     localStorage.setItem('reelmakan-orders', JSON.stringify(orders.slice(0, 20)));
-    $('#doneBox').innerHTML = p.scriptOnly ? `
+    $('#doneBox').innerHTML = p.free ? `
       <div class="big">✓</div>
-      <h2>${bi('Your script is on its way!', '脚本已发出！')}</h2>
-      <p class="lead" style="margin:0 auto">${bi(`Order <b>${no}</b>. We'll WhatsApp you the script, hook options and editing tips after payment. Want us to edit it later? Your S$12 counts towards the trial.`, `订单号 <b>${no}</b>。付款后我们会通过 WhatsApp 把脚本、开头备选和剪辑提示发给你。之后想让我们剪，S$12 可抵扣试单。`)}</p>
+      <h2>${bi('Your free trial is booked!', '免费试做已预约！')}</h2>
+      <p class="lead" style="margin:0 auto">${bi(`Order <b>${no}</b>. No payment needed. Film with your script and upload; within 48 hours we WhatsApp you the review link. The trial video carries a small watermark — choose any monthly plan and we send it without.`, `订单号 <b>${no}</b>。不用付款。照脚本拍好上传，48 小时内我们会通过 WhatsApp 发审片链接。试做成片带小水印，订任意月包就发无水印版。`)}</p>
       <div style="display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="recipe.html?id=${encodeURIComponent(d.recipe)}">${bi('Open my script', '打开我的脚本')}</a>
-        <a class="btn btn-ghost" href="library.html">${bi('Browse more recipes', '再看看其他脚本')}</a>
+        <a class="btn btn-primary" href="review.html?trial=1">${bi('Preview the review page', '看看审片页面')}</a>
+        <a class="btn btn-ghost" href="index.html#pricing">${bi('See monthly plans', '看月包价格')}</a>
         <a class="btn btn-ghost op-only" href="admin.html">${bi('See it in the operator dashboard', '在运营后台查看')}</a>
       </div>` : `
       <div class="big">✓</div>
@@ -320,7 +312,6 @@
   function go(n) {
     step = n;
     sheet(false);
-    const so = !!plan().scriptOnly;
     $('#stepper').style.setProperty('--p', Math.min(1, (n + 1) / 5));
     document.body.classList.toggle('order-done', n === 5);
     $$('.panel').forEach(p => p.classList.toggle('on', Number(p.dataset.panel) === n));
@@ -332,10 +323,7 @@
     $('#actions').style.display = n === 5 ? 'none' : 'flex';
     $('#back').style.visibility = n === 0 ? 'hidden' : 'visible';
     $('#next').innerHTML = nextLabel(n);
-    $('#scriptOnlyBox').hidden = !so;
-    $('#uploadBox').hidden = so;
     if (n === 2) renderScript();
-    if (n === 3 && so) renderScriptOnly();
     if (n === 4) renderConfirm();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -352,7 +340,6 @@
   document.addEventListener('langchange', () => {
     renderPicker(); renderSummary();
     if (step === 2) renderScript();
-    if (step === 3 && plan().scriptOnly) renderScriptOnly();
   });
 
   renderPicker();

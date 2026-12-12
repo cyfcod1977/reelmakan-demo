@@ -42,7 +42,7 @@
     <div class="phone" data-video="hero" data-watermark="1" data-dur="3000" id="player" style="width:100%;max-width:300px"></div>
     <div class="timeline" id="timeline"><div class="fillbar" id="fillbar"></div></div>
     <div style="display:flex;justify-content:space-between" class="small muted"><span id="curTime">0:00</span><span>0:30</span></div>
-    <p class="small muted"><span class="en">Watermark is removed after approval. Tap the timeline to jump; yellow dots are comments.</span><span class="zh">确认后去掉水印。点时间轴可以跳转，黄点是留言。</span></p>
+    <p class="small muted" id="wmNote"><span class="en">Watermark is removed after approval. Tap the timeline to jump; yellow dots are comments.</span><span class="zh">确认后去掉水印。点时间轴可以跳转，黄点是留言。</span></p>
   </div>
 
   <div>
@@ -63,7 +63,8 @@
 
     <div class="card" id="deliverCard" style="display:none">
       <h3><span class="en">Your video is ready</span><span class="zh">你的视频已完成</span></h3>
-      <p class="muted"><span class="en">Download, copy the caption, post. We'll check in next week to see how it did.</span><span class="zh">下载、复制文案、发布。下周我们会来问问效果如何。</span></p>
+      <p class="muted"><span class="en">Download, copy the caption, post. We'll check in next week to see how it went.</span><span class="zh">下载、复制文案、发布。下周我们会来问问你感觉怎么样。</span></p>
+      <div class="note warn" id="trialNote" hidden><span class="en">This is your free trial, so the video keeps a small “ReelMakan · trial” watermark. Choose any monthly plan and we'll send this one without it.</span><span class="zh">这是免费试做，成片保留「好味短片 · 试做」小水印。订任意月包，这条会发无水印版。</span> <a href="index.html#pricing"><span class="en">See plans →</span><span class="zh">看月包 →</span></a></div>
       <div class="grid-2" style="margin:16px 0">
         <button class="btn btn-primary" data-dl><span class="en">Download MP4 (1080×1920)</span><span class="zh">下载 MP4（1080×1920）</span></button>
         <button class="btn btn-ghost" data-dl><span class="en">Download cover image</span><span class="zh">下载封面图</span></button>

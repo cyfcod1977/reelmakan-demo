@@ -1,5 +1,5 @@
 /* ReelMakan demo — offline cache so the demo still works on a weak connection */
-const CACHE = 'reelmakan-demo-v3';
+const CACHE = 'reelmakan-demo-v4';
 const FILES = [
   './', 'index.html', 'demo.html', 'order.html', 'review.html', 'admin.html', 'library.html', 'recipe.html', 'calendar.html', 'manifest.webmanifest',
   'assets/style.css', 'assets/common.js', 'assets/order.js', 'assets/review.js', 'assets/admin.js', 'assets/qrcode.js',

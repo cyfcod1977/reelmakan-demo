@@ -117,9 +117,20 @@
     RM.toast(RM.t(`Changes sent. Version ${state.version} is ready (in production: usually within a few hours).`, `修改已提交。第 ${state.version} 版已生成（正式版通常几小时内完成）。`));
   };
 
+  // ?trial=1: free trial video — the watermark stays after approval
+  const trial = new URLSearchParams(location.search).get('trial') === '1';
+  if (trial) {
+    document.addEventListener('DOMContentLoaded', () => {
+      const wm = player.querySelector('.watermark');
+      if (wm) wm.textContent = 'TRIAL · 试做';
+      $('#wmNote').innerHTML = RM.bi('Free trial video: the watermark stays. Tap the timeline to jump; yellow dots are comments.', '免费试做版会保留水印。点时间轴可以跳转，黄点是留言。');
+    });
+  }
+
   $('#approve').onclick = () => {
     state.approved = true;
-    player.querySelector('.watermark')?.remove();
+    if (trial) $('#trialNote').hidden = false;
+    else player.querySelector('.watermark')?.remove();
     $('#reviewCard').style.display = 'none';
     $('#deliverCard').style.display = 'block';
     renderStatus();
